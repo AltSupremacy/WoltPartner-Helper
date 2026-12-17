@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Доход Wolt">
+<meta name="format-detection" content="telephone=no">
+<title>Доход курьера · Wolt Дания</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2300c2e8'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='800' text-anchor='middle' fill='%2306222a' font-family='Arial,sans-serif'%3EW%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0b0f14;
+    --surface: #141b24;
+    --surface-2: #1c2531;
+    --border: #263241;
+    --text: #f3f6fa;
+    --text-2: #cbd5e1;
+    --muted: #90a0b3;
+    --accent: #00c2e8;
+    --accent-bright: #19e2f5;
+    --accent-ink: #04222b;
+    --green: #3ddc97;
+    --yellow: #ffb020;
+    --red: #ff5f6d;
+    --red-soft: #ff8a94;
+    --shadow: 0 16px 38px rgba(0, 0, 0, .32);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--bg); }
+  html.sheet-open, html.sheet-open body { overflow: hidden; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background:
+      radial-gradient(900px 520px at 50% -180px, rgba(0, 194, 232, .18), transparent 62%),
+      radial-gradient(620px 420px at 108% 16%, rgba(61, 220, 151, .07), transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  button, input { font-family: inherit; }
+  button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .hidden { display: none !important; }
+  .app { width: 100%; max-width: 560px; margin: 0 auto; }
+
+  /* Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+    background: rgba(11, 15, 20, .82);
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255, 255, 255, .06);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-mark {
+    width: 38px; height: 38px; flex: 0 0 38px; border-radius: 12px;
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--accent-bright), #00a8d6);
+    color: var(--accent-ink); font-size: 21px; font-weight: 900; letter-spacing: -.04em;
+    box-shadow: 0 6px 18px rgba(0, 194, 232, .25);
+  }
+  .brand-text { min-width: 0; }
+  .brand-text h1 { margin: 0; font-size: 17px; font-weight: 760; letter-spacing: -.01em; line-height: 1.2; }
+  .brand-text p { margin: 1px 0 0; font-size: 11.5px; color: var(--muted); font-weight: 550; letter-spacing: .01em; }
+  .date-chip {
+    flex: 0 0 auto; padding: 7px 11px; border-radius: 999px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    font-size: 12px; font-weight: 650; color: var(--text-2); white-space: nowrap;
+  }
+
+  main { padding: 14px 16px calc(112px + env(safe-area-inset-bottom)); }
+  #tab-shifts > * + *, #tab-stats > * + *, #tab-settings > * + * { margin-top: 14px; }
+  .card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, 0) 45%), var(--surface);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px; box-shadow: var(--shadow);
+  }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .card-head h2 { margin: 0; font-size: 18px; font-weight: 760; letter-spacing: -.015em; }
+  .pill {
+    display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 999px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    font-size: 11.5px; font-weight: 650; color: var(--text-2); white-space: nowrap;
+  }
+  h2 { margin: 0; font-size: 19px; font-weight: 760; letter-spacing: -.015em; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12.5px; }
+  .mt-10 { margin-top: 10px; }
+  .mb-14 { margin-bottom: 14px; }
+  .row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .accent-text { color: var(--accent); }
+  .net-text { color: var(--green); }
+
+  /* Buttons */
+  .btn {
+    appearance: none; -webkit-appearance: none; border: 0; width: 100%;
+    min-height: 54px; border-radius: 17px; padding: 10px 16px;
+    font-size: 17px; font-weight: 720; letter-spacing: -.01em; line-height: 1.2;
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    cursor: pointer; text-align: center; user-select: none; -webkit-user-select: none;
+    transition: transform .08s ease, filter .15s ease, opacity .15s ease;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn svg { width: 21px; height: 21px; flex: 0 0 auto; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent-bright) 0%, #00b5dd 100%);
+    color: var(--accent-ink);
+    box-shadow: 0 10px 28px rgba(0, 190, 232, .22), inset 0 1px 0 rgba(255, 255, 255, .35);
+  }
+  .btn-checkout {
+    background: linear-gradient(135deg, #ff7b85 0%, #ff5266 100%);
+    color: #2a060b;
+    box-shadow: 0 10px 28px rgba(255, 82, 102, .2), inset 0 1px 0 rgba(255, 255, 255, .28);
+  }
+  .btn-outline { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); font-size: 16px; min-height: 52px; }
+  .btn-ghost { background: transparent; color: var(--text-2); border: 1px solid var(--border); }
+  .btn-danger-ghost { background: rgba(255, 95, 109, .06); color: var(--red-soft); border: 1px solid rgba(255, 95, 109, .22); font-size: 15.5px; min-height: 50px; }
+  .btn-xl { min-height: 64px; font-size: 20px; border-radius: 20px; }
+  button[disabled] { opacity: .35; pointer-events: none; }
+  .link-btn {
+    display: block; margin: 10px auto 0; background: none; border: 0;
+    color: var(--muted); font-size: 13.5px; font-weight: 600;
+    padding: 10px 12px; min-height: 40px; border-radius: 10px; cursor: pointer;
+  }
+  .link-danger { color: var(--red-soft); }
+
+  /* Hero / active shift */
+  .hero {
+    position: relative; overflow: hidden;
+    background: linear-gradient(160deg, #18212c 0%, #131a22 55%, #10161d 100%);
+    border: 1px solid var(--border); border-radius: 26px; padding: 18px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .35);
+  }
+  .hero::before {
+    content: ""; position: absolute; right: -70px; top: -80px; width: 190px; height: 190px;
+    border-radius: 50%; background: radial-gradient(circle, rgba(0, 194, 232, .16), transparent 68%);
+    pointer-events: none;
+  }
+  .hero.active { border-color: rgba(0, 210, 235, .38); box-shadow: 0 18px 50px rgba(0, 180, 220, .12), inset 0 1px 0 rgba(255, 255, 255, .04); }
+  .hero-top { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--text-2); letter-spacing: .05em; text-transform: uppercase; }
+  .status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(61, 220, 151, .14); animation: pulse 1.9s infinite; }
+  .status-dot.off { background: #5f6e80; box-shadow: none; animation: none; }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(61, 220, 151, .15); }
+    50% { box-shadow: 0 0 0 7px rgba(61, 220, 151, .04); }
+  }
+  .hero-title { font-size: 26px; font-weight: 790; line-height: 1.15; letter-spacing: -.025em; margin: 14px 0 6px; }
+  .hero-sub { color: var(--muted); font-size: 14px; line-height: 1.45; margin: 0 0 16px; }
+  .timer {
+    font-size: clamp(44px, 13.5vw, 62px); font-weight: 820; letter-spacing: .005em;
+    line-height: 1.08; margin: 14px 0 6px; color: #fff;
+    font-variant-numeric: tabular-nums; font-feature-settings: "tnum";
+  }
+  .hero-meta { color: var(--text-2); font-size: 13.5px; margin-bottom: 4px; }
+  .hero-note {
+    margin-top: 9px; padding: 8px 10px; border-radius: 12px;
+    background: rgba(255, 176, 32, .1); border: 1px solid rgba(255, 176, 32, .24);
+    color: #ffd27a; font-size: 12.5px; line-height: 1.4;
+  }
+  .hero .btn { margin-top: 14px; }
+
+  /* Stats tiles */
+  .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tile { background: var(--surface-2); border: 1px solid rgba(255, 255, 255, .035); border-radius: 16px; padding: 11px 11px 11px; min-width: 0; }
+  .tile .label { color: var(--muted); font-size: 11.5px; font-weight: 500; line-height: 1.25; margin-bottom: 5px; }
+  .tile .value { font-size: 17px; font-weight: 760; line-height: 1.25; letter-spacing: -.015em; font-variant-numeric: tabular-nums; }
+  .tile .unit { font-size: .72em; font-weight: 650; color: var(--text-2); letter-spacing: 0; white-space: nowrap; }
+  .tile.highlight { background: linear-gradient(180deg, rgba(0, 210, 235, .085), rgba(0, 210, 235, .015)), var(--surface-2); }
+  .tile.highlight.net { background: linear-gradient(180deg, rgba(61, 220, 151, .105), rgba(61, 220, 151, .015)), var(--surface-2); }
+  .tile.net .value { color: var(--green); }
+  .tile.rate .value { font-size: 15.5px; }
+
+  /* Fradrag mini card */
+  .fradrag-remaining { font-size: 27px; font-weight: 820; letter-spacing: -.025em; line-height: 1.15; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .fradrag-remaining .unit { font-size: .54em; font-weight: 650; color: var(--text-2); letter-spacing: 0; }
+  .eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .progress { height: 9px; border-radius: 999px; background: #222d3a; overflow: hidden; margin: 12px 0 8px; }
+  .progress > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #00c2e8, #3ddc97); }
+
+  /* Month tax card */
+  .breakdown { display: flex; flex-direction: column; gap: 10px; }
+  .b-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; color: var(--text-2); }
+  .b-row span small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 450; margin-top: 1px; }
+  .b-row strong { font-size: 15px; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 700; }
+  .b-row strong.minus { color: #ff9aa2; }
+  .b-row.total { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 2px; color: var(--text); font-weight: 700; font-size: 15.5px; }
+  .b-row.total strong { font-size: 19px; color: var(--green); }
+  .divider { height: 1px; background: var(--border); margin: 14px 0; }
+  .label { font-size: 13.5px; color: var(--text-2); font-weight: 600; }
+
+  /* Segmented control & period nav */
+  .segmented { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 5px; background: var(--surface); border: 1px solid var(--border); border-radius: 17px; }
+  .segmented button {
+    appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: var(--muted);
+    font-size: clamp(11.5px, 3.3vw, 13px); font-weight: 650; min-height: 42px; border-radius: 12px;
+    padding: 6px 2px; cursor: pointer; white-space: nowrap;
+  }
+  .segmented button.active { background: var(--accent); color: var(--accent-ink); font-weight: 760; box-shadow: 0 4px 14px rgba(0, 194, 232, .2); }
+  .period-nav { display: flex; align-items: center; gap: 8px; }
+  .nav-arrow {
+    width: 48px; height: 48px; flex: 0 0 48px; border-radius: 15px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    font-size: 28px; line-height: 1; padding: 0 0 3px; display: grid; place-items: center; cursor: pointer;
+  }
+  .period-center { flex: 1; min-width: 0; text-align: center; }
+  .period-title { font-size: 17px; font-weight: 760; line-height: 1.25; letter-spacing: -.01em; }
+  .period-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .current-row { display: flex; justify-content: center; }
+  .chip-btn {
+    appearance: none; -webkit-appearance: none; border: 1px solid rgba(0, 210, 235, .25);
+    background: rgba(0, 210, 235, .08); color: var(--accent); font-size: 13px; font-weight: 650;
+    padding: 9px 14px; border-radius: 999px; min-height: 40px; cursor: pointer;
+  }
+
+  /* Sessions list */
+  .sessions-section { margin-top: 22px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 0 2px 10px; }
+  .section-head h2 { font-size: 20px; }
+  .day-group + .day-group { margin-top: 22px; }
+  .day-head { display: flex; flex-direction: column; gap: 7px; padding: 0 2px; margin-bottom: 5px; }
+  .day-title-wrap { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .day-title-wrap h3 { margin: 0; font-size: 17px; font-weight: 760; letter-spacing: -.01em; }
+  .day-sub { font-size: 13px; color: var(--muted); }
+  .day-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip {
+    display: inline-flex; align-items: center; background: var(--surface-2); border: 1px solid rgba(255, 255, 255, .045);
+    padding: 5px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 650; color: var(--text-2);
+    white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .chip-net { color: var(--green); }
+  .day-rates { margin: 0 2px 10px; font-size: 12px; line-height: 1.45; }
+  .cards-stack { display: flex; flex-direction: column; gap: 10px; }
+  .session-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 14px 14px 13px; box-shadow: 0 8px 24px rgba(0, 0, 0, .18); }
+  .session-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .session-time { font-size: 17px; font-weight: 760; letter-spacing: -.01em; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .session-dur { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .badge-day { font-size: 11px; font-weight: 700; color: #ffcf70; background: rgba(255, 176, 32, .12); border: 1px solid rgba(255, 176, 32, .25); padding: 2px 6px; border-radius: 999px; white-space: nowrap; }
+  .icon-actions { display: flex; gap: 6px; flex: 0 0 auto; }
+  .icon-btn {
+    width: 42px; height: 42px; border-radius: 13px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text-2); display: grid; place-items: center; cursor: pointer; padding: 0;
+  }
+  .icon-btn:active { transform: scale(.95); }
+  .icon-btn.danger { color: var(--red-soft); }
+  .session-money { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .sm-item { background: var(--surface-2); border-radius: 14px; padding: 10px 11px; min-width: 0; }
+  .sm-label { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 3px; }
+  .sm-item strong { font-size: 16.5px; font-weight: 760; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  .sm-item .unit { font-size: .7em; font-weight: 650; color: var(--text-2); letter-spacing: 0; white-space: nowrap; }
+  .session-tip { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .session-rates { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 11px; padding-top: 11px; border-top: 1px solid rgba(255, 255, 255, .06); }
+  .session-rates > div { min-width: 0; }
+  .rate-label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+  .session-rates strong { font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .session-rates .unit { font-size: .8em; font-weight: 600; color: var(--text-2); white-space: nowrap; }
+
+  /* Empty state */
+  .empty-state { margin-top: 18px; text-align: center; padding: 28px 18px; border: 1px dashed var(--border); border-radius: 22px; background: rgba(255, 255, 255, .015); }
+  .empty-icon { width: 56px; height: 56px; border-radius: 18px; margin: 0 auto 12px; display: grid; place-items: center; background: var(--surface-2); color: var(--accent); }
+  .empty-icon svg { width: 27px; height: 27px; }
+  .empty-state h3 { margin: 0 0 6px; font-size: 17px; font-weight: 750; }
+  .empty-state p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+
+  /* Forms */
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; font-size: 13px; font-weight: 600; color: var(--text-2); }
+  .field > span small { display: block; font-size: 11.5px; font-weight: 450; color: var(--muted); margin-top: 2px; }
+  .field input {
+    width: 100%; min-width: 0; height: 54px; border-radius: 15px; border: 1px solid var(--border);
+    background: #0d131a; color: var(--text); padding: 0 14px; font-size: 17px; font-weight: 600;
+    outline: none; color-scheme: dark; transition: border-color .15s, box-shadow .15s;
+  }
+  .field input[type="datetime-local"] { padding: 0 10px; font-size: 16px; }
+  .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0, 210, 235, .15); }
+  .field input[aria-invalid="true"] { border-color: var(--red); box-shadow: 0 0 0 3px rgba(255, 95, 109, .12); }
+  .field input::placeholder { color: #5c6b7d; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .field-row .field { margin-bottom: 0; }
+  .form-error { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 95, 109, .12); border: 1px solid rgba(255, 95, 109, .3); color: #ffb4bb; font-size: 13px; line-height: 1.4; }
+  .hint-box { margin: 12px 0 0; padding: 11px 12px; border-radius: 14px; background: rgba(0, 210, 235, .06); border: 1px solid rgba(0, 210, 235, .14); font-size: 12.5px; line-height: 1.45; color: var(--text-2); }
+  .hint-box strong { color: var(--accent); }
+  .formula { padding: 9px 11px; border-radius: 12px; background: var(--surface-2); font-size: 13px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+  .formula + .formula { margin-top: 7px; }
+  .stack { display: flex; flex-direction: column; gap: 10px; }
+
+  /* Bottom nav */
+  .tabbar {
+    position: fixed; left: 50%; bottom: 0; transform: translateX(-50%);
+    width: 100%; max-width: 560px; z-index: 40;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    background: rgba(13, 18, 25, .92);
+    -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255, 255, 255, .07);
+  }
+  .tab-btn {
+    appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: var(--muted);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    padding: 7px 4px; border-radius: 14px; font-size: 11.5px; font-weight: 600; min-height: 52px; cursor: pointer;
+  }
+  .tab-btn svg { width: 23px; height: 23px; }
+  .tab-btn.active { color: var(--accent); background: rgba(0, 210, 235, .1); }
+
+  /* Bottom sheet */
+  .sheet-backdrop {
+    position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-end; justify-content: center;
+    background: rgba(2, 5, 9, .7); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+    animation: fadeIn .16s ease;
+  }
+  .sheet {
+    width: 100%; max-width: 560px; max-height: 92vh; max-height: 92dvh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    background: #131a23; border: 1px solid var(--border); border-bottom: 0; border-radius: 26px 26px 0 0;
+    padding: 8px 18px calc(18px + env(safe-area-inset-bottom));
+    box-shadow: 0 -20px 60px rgba(0, 0, 0, .5);
+    animation: slideUp .24s cubic-bezier(.2, .8, .2, 1); outline: none;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { transform: translateY(28px); opacity: .6; } to { transform: translateY(0); opacity: 1; } }
+  .sheet-handle { width: 40px; height: 5px; border-radius: 999px; background: #354456; margin: 2px auto 14px; }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .sheet-head h2 { font-size: 21px; font-weight: 780; letter-spacing: -.02em; margin: 0; }
+  .sheet-close { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); font-size: 22px; line-height: 1; display: grid; place-items: center; cursor: pointer; padding: 0; }
+  .sheet-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .sheet-summary > div { background: var(--surface-2); border-radius: 14px; padding: 10px; min-width: 0; }
+  .sheet-summary span { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+  .sheet-summary strong { display: block; font-size: 13px; font-weight: 700; line-height: 1.3; }
+  .sheet-text { font-size: 14.5px; color: var(--text-2); line-height: 1.5; margin: 0 0 16px; }
+  .form-actions { display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px; margin-top: 16px; }
+  .form-actions.single { grid-template-columns: 1fr; }
+  .form-actions .btn { min-height: 54px; font-size: 16.5px; padding: 0 12px; }
+
+  /* Toast */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 300;
+    max-width: calc(100vw - 32px); padding: 12px 16px; border-radius: 15px;
+    background: #e9faff; color: #062028; font-size: 14px; font-weight: 650; text-align: center;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, .4);
+    opacity: 0; pointer-events: none; transform: translate(-50%, 12px);
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (min-width: 480px) {
+    .tile .value { font-size: 18px; }
+    .tile.rate .value { font-size: 16.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  }
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">W</div>
+      <div class="brand-text">
+        <h1>Доход курьера</h1>
+        <p>Wolt · Дания · DKK</p>
+      </div>
+    </div>
+    <div class="date-chip" id="header-date"></div>
+  </header>
+
+  <main>
+    <section id="tab-shifts" class="tab-panel" aria-label="Смены"></section>
+    <section id="tab-stats" class="tab-panel hidden" aria-label="Статистика"></section>
+    <section id="tab-settings" class="tab-panel hidden" aria-label="Настройки"></section>
+  </main>
+
+  <nav class="tabbar" aria-label="Навигация">
+    <button type="button" class="tab-btn active" data-action="tab" data-tab="shifts" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span>Смены</span>
+    </button>
+    <button type="button" class="tab-btn" data-action="tab" data-tab="stats" aria-current="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6"/><path d="M12 20V5"/><path d="M19 20V10"/><path d="M3 20h18"/></svg>
+      <span>Статистика</span>
+    </button>
+    <button type="button" class="tab-btn" data-action="tab" data-tab="settings" aria-current="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9"/><path d="M17 7h3"/><circle cx="15" cy="7" r="2"/><path d="M4 12h3"/><path d="M11 12h9"/><circle cx="9" cy="12" r="2"/><path d="M4 17h7"/><path d="M15 17h5"/><circle cx="13" cy="17" r="2"/></svg>
+      <span>Настройки</span>
+    </button>
+  </nav>
+
+  <div id="modal-root"></div>
+</div>
+<noscript><p style="padding:24px;text-align:center">Для работы приложения нужен JavaScript.</p></noscript>
+<script>
+(function () {
+  'use strict';
+
+  const KEYS = {
+    sessions: 'wolt_dk_sessions_v1',
+    settings: 'wolt_dk_settings_v1',
+    active: 'wolt_dk_active_v1'
+  };
+  const DEFAULT_SETTINGS = { amPercent: 8, aSkatPercent: 38, fradragMonthly: 7000, fradragUsedOther: 0 };
+
+  const MONTHS_NOM = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+  const MONTHS_GEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  const MONTHS_SHORT = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+  const WEEKDAYS_SHORT = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+  const WEEKDAYS_FULL = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
+
+  const ICONS = {
+    play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.2-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5Z"/></svg>',
+    stop: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+    pencil: '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+    trash: '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>',
+    download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>',
+    upload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M4 20h16"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+  };
+
+  /* ---------- Utility: dates, numbers, text ---------- */
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function startOfDay(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; }
+  function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  function dateKey(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function capitalize(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  function round2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
+
+  function formatNumber(value, digits) {
+    const d = digits === undefined ? 2 : digits;
+    let n = Number.isFinite(value) ? value : 0;
+    n = round2(n);
+    if (Object.is(n, -0)) n = 0;
+    const neg = n < 0;
+    const fixed = Math.abs(n).toFixed(d);
+    const parts = fixed.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+    return (neg ? '−' : '') + parts.join(',');
+  }
+  function fmtMoney(n) { return formatNumber(n, 2) + '\u00A0DKK'; }
+  function fmtRate(n) { return formatNumber(n, 2) + '\u00A0DKK/ч'; }
+  function moneyHtml(n) { return formatNumber(n, 2) + ' <span class="unit">DKK</span>'; }
+  function rateHtml(n) { return formatNumber(n, 2) + ' <span class="unit">DKK/ч</span>'; }
+  function plainNumber(n) { return String(Number.isFinite(n) ? round2(n) : '').replace('.', ','); }
+
+  function formatDuration(ms) {
+    const totalMin = Math.max(0, Math.floor(ms / 60000));
+    const h = Math.floor(totalMin / 60);
+    const m = totalMin % 60;
+    if (h === 0) return m + ' мин';
+    if (m === 0) return h + ' ч';
+    return h + ' ч ' + m + ' мин';
+  }
+  function formatTimer(ms) {
+    const totalSec = Math.max(0, Math.floor(ms / 1000));
+    const h = Math.floor(totalSec / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    return String(h).padStart(2, '0') + ':' + pad2(m) + ':' + pad2(s);
+  }
+  function fmtTime(ts) {
+    const d = new Date(ts);
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function plural(n, forms) {
+    const n10 = n % 10, n100 = n % 100;
+    if (n10 === 1 && n100 !== 11) return forms[0];
+    if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return forms[1];
+    return forms[2];
+  }
+  function esc(v) {
+    return String(v === undefined || v === null ? '' : v)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function parseAmount(raw) {
+    if (typeof raw !== 'string') return NaN;
+    let s = raw.trim().replace(/[\s\u00A0\u202F]/g, '').replace(',', '.');
+    if (!s) return NaN;
+    if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)) return NaN;
+    const n = Number(s);
+    return Number.isFinite(n) ? n : NaN;
+  }
+  function parseOptionalAmount(raw) {
+    const s = String(raw === undefined || raw === null ? '' : raw).trim();
+    if (s === '') return 0;
+    return parseAmount(s);
+  }
+  function makeId() { return 's_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8); }
+
+  function getEffectiveFradrag(settings) {
+    const s = settings || state.settings;
+    return Math.max(0, (Number(s.fradragMonthly) || 0) - (Number(s.fradragUsedOther) || 0));
+  }
+
+  /* ---------- Storage ---------- */
+
+  function storageGet(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function storageSet(key, value) {
+    try { window.localStorage.setItem(key, value); return true; } catch (e) { return false; }
+  }
+  function storageRemove(key) {
+    try { window.localStorage.removeItem(key); } catch (e) { /* ignore */ }
+  }
+
+  function sanitizeSettings(raw) {
+    const src = raw && typeof raw === 'object' ? raw : {};
+    const pick = function (value, fallback, min, max) {
+      const n = Number(value);
+      if (!Number.isFinite(n)) return fallback;
+      return Math.min(max, Math.max(min, n));
+    };
+    return {
+      amPercent: pick(src.amPercent, DEFAULT_SETTINGS.amPercent, 0, 100),
+      aSkatPercent: pick(src.aSkatPercent, DEFAULT_SETTINGS.aSkatPercent, 0, 100),
+      fradragMonthly: pick(src.fradragMonthly, DEFAULT_SETTINGS.fradragMonthly, 0, 1e9),
+      fradragUsedOther: pick(src.fradragUsedOther, DEFAULT_SETTINGS.fradragUsedOther, 0, 1e9)
+    };
+  }
+  function sanitizeSession(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const start = Number(raw.start);
+    const end = Number(raw.end);
+    const base = Number(raw.base);
+    const tip = raw.tip === undefined || raw.tip === null || raw.tip === '' ? 0 : Number(raw.tip);
+    if (![start, end, base, tip].every(Number.isFinite)) return null;
+    if (start <= 0 || end < start || base < 0 || tip < 0) return null;
+    return {
+      id: typeof raw.id === 'string' && raw.id ? raw.id : makeId(),
+      start: start, end: end, base: round2(base), tip: round2(tip)
+    };
+  }
+  function sanitizeActive(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const start = Number(raw.start);
+    return Number.isFinite(start) && start > 0 ? { start: start } : null;
+  }
+
+  function loadInitialState() {
+    let settings = Object.assign({}, DEFAULT_SETTINGS);
+    const rawSettings = storageGet(KEYS.settings);
+    if (rawSettings) {
+      try { settings = sanitizeSettings(JSON.parse(rawSettings)); } catch (e) { /* ignore */ }
+    }
+    let sessions = [];
+    const rawSessions = storageGet(KEYS.sessions);
+    if (rawSessions) {
+      try {
+        const arr = JSON.parse(rawSessions);
+        if (Array.isArray(arr)) sessions = arr.map(sanitizeSession).filter(Boolean);
+      } catch (e) { /* ignore */ }
+    }
+    let active = null;
+    const rawActive = storageGet(KEYS.active);
+    if (rawActive) {
+      try { active = sanitizeActive(JSON.parse(rawActive)); } catch (e) { /* ignore */ }
+    }
+    return { settings: settings, sessions: sessions, active: active };
+  }
+
+  let state = Object.assign(loadInitialState(), {
+    tab: 'shifts',
+    statsType: 'week',
+    statsAnchor: startOfDay(new Date())
+  });
+  let pendingConfirm = null;
+  let pendingRestore = null;
+  let lastDayKey = dateKey(new Date());
+
+  function saveSessions() {
+    if (!storageSet(KEYS.sessions, JSON.stringify(state.sessions))) toast('Не удалось сохранить смены: хранилище недоступно', 4000);
+  }
+  function saveSettings() {
+    if (!storageSet(KEYS.settings, JSON.stringify(state.settings))) toast('Не удалось сохранить настройки: хранилище недоступно', 4000);
+  }
+  function saveActive() {
+    if (state.active) {
+      if (!storageSet(KEYS.active, JSON.stringify(state.active))) toast('Не удалось сохранить активную смену', 4000);
+    } else {
+      storageRemove(KEYS.active);
+    }
+  }
+
+  /* ---------- Tax calculations ---------- */
+
+  function computeMonthTax(year, monthIndex, sessions, settings) {
+    const list = sessions || state.sessions;
+    const s = settings || state.settings;
+    let grossSum = 0, count = 0, tipsSum = 0;
+    for (let i = 0; i < list.length; i++) {
+      const item = list[i];
+      const d = new Date(item.start);
+      if (d.getFullYear() === year && d.getMonth() === monthIndex) {
+        grossSum += item.base + item.tip;
+        tipsSum += item.tip;
+        count++;
+      }
+    }
+    const gross = round2(grossSum);
+    const am = round2(gross * s.amPercent / 100);
+    const effectiveFradrag = Math.max(0, s.fradragMonthly - s.fradragUsedOther);
+    const taxable = Math.max(0, gross - am - effectiveFradrag);
+    const aSkat = round2(taxable * s.aSkatPercent / 100);
+    const net = round2(gross - am - aSkat);
+    const netFactor = gross > 0 ? net / gross : 0;
+    const fradragBase = Math.max(0, gross - am);
+    const fradragUsed = Math.min(effectiveFradrag, fradragBase);
+    const fradragRemaining = Math.max(0, effectiveFradrag - fradragBase);
+    return {
+      year: year, month: monthIndex, count: count,
+      gross: gross, tips: round2(tipsSum), am: am, aSkat: aSkat, net: net, netFactor: netFactor,
+      amPercent: s.amPercent, aSkatPercent: s.aSkatPercent,
+      fradragMonthly: s.fradragMonthly, fradragUsedOther: s.fradragUsedOther,
+      effectiveFradrag: effectiveFradrag, fradragUsed: fradragUsed, fradragRemaining: fradragRemaining
+    };
+  }
+
+  function computeStats(sessions) {
+    let ms = 0, gross = 0, net = 0, tips = 0;
+    const cache = new Map();
+    for (let i = 0; i < sessions.length; i++) {
+      const s = sessions[i];
+      const br = s.base + s.tip;
+      ms += Math.max(0, s.end - s.start);
+      gross += br;
+      tips += s.tip;
+      const d = new Date(s.start);
+      const key = d.getFullYear() * 12 + d.getMonth();
+      let m = cache.get(key);
+      if (!m) {
+        m = computeMonthTax(d.getFullYear(), d.getMonth());
+        cache.set(key, m);
+      }
+      net += br * m.netFactor;
+    }
+    const hours = ms / 3600000;
+    return {
+      ms: ms, gross: round2(gross), net: round2(net), tips: round2(tips), count: sessions.length,
+      grossPerHour: hours > 0 ? gross / hours : 0,
+      netPerHour: hours > 0 ? net / hours : 0
+    };
+  }
+
+  /* ---------- Periods ---------- */
+
+  function formatDateRange(start, endExclusive) {
+    const e = new Date(endExclusive.getTime() - 1);
+    const sd = start.getDate(), ed = e.getDate();
+    const sm = start.getMonth(), em = e.getMonth();
+    const sy = start.getFullYear(), ey = e.getFullYear();
+    if (sy === ey && sm === em) {
+      if (sd === ed) return sd + ' ' + MONTHS_GEN[sm] + ' ' + sy;
+      return sd + '–' + ed + ' ' + MONTHS_GEN[sm] + ' ' + sy;
+    }
+    if (sy === ey) {
+      return sd + ' ' + MONTHS_SHORT[sm] + ' – ' + ed + ' ' + MONTHS_SHORT[em] + ' ' + ey;
+    }
+    return sd + ' ' + MONTHS_SHORT[sm] + ' ' + sy + ' – ' + ed + ' ' + MONTHS_SHORT[em] + ' ' + ey;
+  }
+
+  function getPeriod(type, anchorDate) {
+    const a = startOfDay(anchorDate);
+    let start, end, title, subtitle;
+    if (type === 'day') {
+      start = new Date(a);
+      end = addDays(a, 1);
+      title = a.getDate() + ' ' + MONTHS_GEN[a.getMonth()] + ' ' + a.getFullYear();
+      subtitle = capitalize(WEEKDAYS_FULL[a.getDay()]);
+    } else if (type === 'week') {
+      const offset = (a.getDay() + 6) % 7;
+      start = addDays(a, -offset);
+      end = addDays(start, 7);
+      title = formatDateRange(start, end);
+      subtitle = 'Неделя · пн–вс';
+    } else if (type === 'half') {
+      if (a.getDate() <= 15) {
+        start = new Date(a.getFullYear(), a.getMonth(), 1);
+        end = new Date(a.getFullYear(), a.getMonth(), 16);
+        subtitle = 'Первая половина месяца · 1–15';
+      } else {
+        start = new Date(a.getFullYear(), a.getMonth(), 16);
+        end = new Date(a.getFullYear(), a.getMonth() + 1, 1);
+        subtitle = 'Вторая половина месяца · 16–конец';
+      }
+      title = formatDateRange(start, end);
+    } else {
+      start = new Date(a.getFullYear(), a.getMonth(), 1);
+      end = new Date(a.getFullYear(), a.getMonth() + 1, 1);
+      title = MONTHS_NOM[a.getMonth()] + ' ' + a.getFullYear();
+      subtitle = 'Календарный месяц';
+    }
+    return { type: type, start: start, end: end, title: title, subtitle: subtitle };
+  }
+
+  function shiftPeriod(type, anchor, dir) {
+    const p = getPeriod(type, anchor);
+    if (type === 'day') return addDays(p.start, dir);
+    if (type === 'week') return addDays(p.start, dir * 7);
+    if (type === 'month') return new Date(p.start.getFullYear(), p.start.getMonth() + dir, 1);
+    if (type === 'half') {
+      if (dir > 0) {
+        return p.start.getDate() === 1
+          ? new Date(p.start.getFullYear(), p.start.getMonth(), 16)
+          : new Date(p.start.getFullYear(), p.start.getMonth() + 1, 1);
+      }
+      return p.start.getDate() === 16
+        ? new Date(p.start.getFullYear(), p.start.getMonth(), 1)
+        : new Date(p.start.getFullYear(), p.start.getMonth() - 1, 16);
+    }
+    return p.start;
+  }
+
+  /* ---------- HTML building blocks ---------- */
+
+  function statsTilesHtml(st) {
+    return '<div class="tiles">' +
+      '<div class="tile"><div class="label">Отработано</div><div class="value">' + formatDuration(st.ms) + '</div></div>' +
+      '<div class="tile"><div class="label">Чаевые</div><div class="value">' + moneyHtml(st.tips) + '</div></div>' +
+      '<div class="tile highlight"><div class="label">Брутто</div><div class="value">' + moneyHtml(st.gross) + '</div></div>' +
+      '<div class="tile highlight net"><div class="label">Чистыми</div><div class="value">' + moneyHtml(st.net) + '</div></div>' +
+      '<div class="tile rate"><div class="label">В час грязными</div><div class="value">' + rateHtml(st.grossPerHour) + '</div></div>' +
+      '<div class="tile rate"><div class="label">В час чистыми</div><div class="value">' + rateHtml(st.netPerHour) + '</div></div>' +
+      '</div>';
+  }
+
+  function heroHtml(now) {
+    if (state.active) {
+      const startTs = state.active.start;
+      const st = new Date(startTs);
+      const isToday = dateKey(st) === dateKey(now);
+      const dateLabel = isToday ? 'сегодня' : (st.getDate() + ' ' + MONTHS_GEN[st.getMonth()]);
+      const note = isToday
+        ? ''
+        : '<div class="hero-note">Смена началась ' + st.getDate() + ' ' + MONTHS_GEN[st.getMonth()] + ' и учитывается в тот день, даже если закончится после полуночи.</div>';
+      return '<section class="hero active" aria-live="polite">' +
+        '<div class="hero-top"><span class="status-dot"></span><span>Смена идёт</span></div>' +
+        '<div class="timer" id="active-timer">' + formatTimer(now.getTime() - startTs) + '</div>' +
+        '<div class="hero-meta">Начата ' + dateLabel + ' в ' + fmtTime(startTs) + '</div>' +
+        note +
+        '<button type="button" class="btn btn-checkout btn-xl" data-action="checkout">' + ICONS.stop + '<span>Check out</span></button>' +
+        '<button type="button" class="link-btn link-danger" data-action="discard-active">Отменить смену</button>' +
+        '</section>';
+    }
+    return '<section class="hero">' +
+      '<div class="hero-top"><span class="status-dot off"></span><span>Не на смене</span></div>' +
+      '<div class="hero-title">Готов к работе?</div>' +
+      '<p class="hero-sub">Нажми Check in, когда начнёшь смену. Таймер не пропадёт, даже если закрыть или обновить страницу.</p>' +
+      '<button type="button" class="btn btn-primary btn-xl" data-action="checkin">' + ICONS.play + '<span>Check in</span></button>' +
+      '</section>';
+  }
+
+  function fradragCardHtml(monthTax) {
+    const eff = monthTax.effectiveFradrag;
+    const pct = eff > 0 ? Math.min(100, Math.max(0, monthTax.fradragUsed / eff * 100)) : 0;
+    const monthName = MONTHS_NOM[monthTax.month].toLowerCase();
+    const other = monthTax.fradragUsedOther > 0
+      ? ' · на другой работе ' + fmtMoney(monthTax.fradragUsedOther)
+      : '';
+    return '<section class="card fradrag-card">' +
+      '<div class="eyebrow">Fradrag · ' + monthName + ' ' + monthTax.year + '</div>' +
+      '<div class="fradrag-remaining">' + moneyHtml(monthTax.fradragRemaining) + '</div>' +
+      '<div class="muted small">осталось из ' + fmtMoney(eff) + '</div>' +
+      '<div class="progress" role="progressbar" aria-label="Использовано fradrag" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '"><span style="width:' + pct.toFixed(2) + '%"></span></div>' +
+      '<div class="muted small">Использовано ' + fmtMoney(monthTax.fradragUsed) + other + '</div>' +
+      '</section>';
+  }
+
+  function sessionCardHtml(s) {
+    const st = computeStats([s]);
+    const startD = new Date(s.start);
+    const endD = new Date(s.end);
+    const dayDiff = Math.round((startOfDay(endD).getTime() - startOfDay(startD).getTime()) / 86400000);
+    const plus = dayDiff > 0 ? '<span class="badge-day">+' + dayDiff + ' дн.</span>' : '';
+    const tipLine = s.tip > 0 ? '<div class="session-tip">В том числе чаевые: ' + fmtMoney(s.tip) + '</div>' : '';
+    return '<article class="session-card">' +
+      '<div class="session-top">' +
+        '<div>' +
+          '<div class="session-time">' + fmtTime(s.start) + ' – ' + fmtTime(s.end) + ' ' + plus + '</div>' +
+          '<div class="session-dur">' + formatDuration(Math.max(0, s.end - s.start)) + '</div>' +
+        '</div>' +
+        '<div class="icon-actions">' +
+          '<button type="button" class="icon-btn" data-action="edit-session" data-id="' + esc(s.id) + '" aria-label="Редактировать смену">' + ICONS.pencil + '</button>' +
+          '<button type="button" class="icon-btn danger" data-action="delete-session" data-id="' + esc(s.id) + '" aria-label="Удалить смену">' + ICONS.trash + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="session-money">' +
+        '<div class="sm-item"><span class="sm-label">Брутто</span><strong>' + moneyHtml(st.gross) + '</strong></div>' +
+        '<div class="sm-item"><span class="sm-label">Чистыми</span><strong class="net-text">' + moneyHtml(st.net) + '</strong></div>' +
+      '</div>' +
+      tipLine +
+      '<div class="session-rates">' +
+        '<div><span class="rate-label">В час грязными</span><strong>' + rateHtml(st.grossPerHour) + '</strong></div>' +
+        '<div><span class="rate-label">В час чистыми</span><strong>' + rateHtml(st.netPerHour) + '</strong></div>' +
+      '</div>' +
+      '</article>';
+  }
+
+  function sessionsListHtml() {
+    if (!state.sessions.length) {
+      return '<section class="empty-state">' +
+        '<div class="empty-icon">' + ICONS.clock + '</div>' +
+        '<h3>Пока нет смен</h3>' +
+        '<p>Нажми Check in, когда начнёшь работу, или добавь прошлую смену вручную кнопкой выше.</p>' +
+        '</section>';
+    }
+    const sorted = state.sessions.slice().sort(function (a, b) { return b.start - a.start; });
+    const groups = new Map();
+    for (let i = 0; i < sorted.length; i++) {
+      const s = sorted[i];
+      const key = dateKey(new Date(s.start));
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(s);
+    }
+    const now = new Date();
+    const todayKey = dateKey(now);
+    const yesterdayKey = dateKey(addDays(now, -1));
+    let html = '<section class="sessions-section">' +
+      '<div class="section-head"><h2>Смены</h2><span class="muted small">' + state.sessions.length + ' ' + plural(state.sessions.length, ['смена', 'смены', 'смен']) + '</span></div>';
+    groups.forEach(function (list, key) {
+      const d = new Date(list[0].start);
+      const st = computeStats(list);
+      let title, sub;
+      const dateLabel = d.getDate() + ' ' + MONTHS_GEN[d.getMonth()] + (d.getFullYear() !== now.getFullYear() ? ' ' + d.getFullYear() : '');
+      if (key === todayKey) {
+        title = 'Сегодня';
+        sub = dateLabel + ', ' + WEEKDAYS_SHORT[d.getDay()];
+      } else if (key === yesterdayKey) {
+        title = 'Вчера';
+        sub = dateLabel + ', ' + WEEKDAYS_SHORT[d.getDay()];
+      } else {
+        title = dateLabel;
+        sub = capitalize(WEEKDAYS_FULL[d.getDay()]);
+      }
+      html += '<div class="day-group">' +
+        '<div class="day-head">' +
+          '<div class="day-title-wrap"><h3>' + title + '</h3><span class="day-sub">' + sub + '</span></div>' +
+          '<div class="day-chips">' +
+            '<span class="chip">' + formatDuration(st.ms) + '</span>' +
+            '<span class="chip">' + fmtMoney(st.gross) + '</span>' +
+            '<span class="chip chip-net">' + fmtMoney(st.net) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="day-rates muted">В час: ' + fmtRate(st.grossPerHour) + ' грязными · ' + fmtRate(st.netPerHour) + ' чистыми</div>' +
+        '<div class="cards-stack">' + list.map(sessionCardHtml).join('') + '</div>' +
+        '</div>';
+    });
+    html += '</section>';
+    return html;
+  }
+
+  function renderShifts() {
+    const root = document.getElementById('tab-shifts');
+    if (!root) return;
+    const now = new Date();
+    const monthTax = computeMonthTax(now.getFullYear(), now.getMonth());
+    const todayKey = dateKey(now);
+    const todaySessions = state.sessions.filter(function (s) { return dateKey(new Date(s.start)) === todayKey; });
+    const todayStats = computeStats(todaySessions);
+    root.innerHTML =
+      heroHtml(now) +
+      '<div class="action-row"><button type="button" class="btn btn-outline" data-action="add-manual">' + ICONS.plus + '<span>Добавить прошлую смену</span></button></div>' +
+      fradragCardHtml(monthTax) +
+      '<section class="card">' +
+        '<div class="card-head"><h2>Сегодня</h2><span class="pill">' + todayStats.count + ' ' + plural(todayStats.count, ['смена', 'смены', 'смен']) + '</span></div>' +
+        statsTilesHtml(todayStats) +
+      '</section>' +
+      sessionsListHtml();
+    if (state.active) updateTimerUI();
+  }
+
+  /* ---------- Stats tab ---------- */
+
+  function monthTaxCardHtml(m) {
+    const eff = m.effectiveFradrag;
+    const pct = eff > 0 ? Math.min(100, Math.max(0, m.fradragUsed / eff * 100)) : 0;
+    const minusMoney = function (n) { return n > 0 ? '−' + fmtMoney(n) : fmtMoney(0); };
+    const other = m.fradragUsedOther > 0 ? ' · на другой работе ' + fmtMoney(m.fradragUsedOther) : '';
+    return '<section class="card tax-card">' +
+      '<div class="card-head"><h2>Налоги · ' + MONTHS_NOM[m.month].toLowerCase() + ' ' + m.year + '</h2><span class="pill">' + m.count + ' ' + plural(m.count, ['смена', 'смены', 'смен']) + '</span></div>' +
+      '<div class="breakdown">' +
+        '<div class="b-row"><span>Брутто<small>заработок + чаевые</small></span><strong>' + fmtMoney(m.gross) + '</strong></div>' +
+        '<div class="b-row"><span>AM-bidrag<small>' + plainNumber(m.amPercent) + '% от всего дохода, включая чаевые</small></span><strong class="minus">' + minusMoney(m.am) + '</strong></div>' +
+        '<div class="b-row"><span>A-skat<small>' + plainNumber(m.aSkatPercent) + '% с суммы сверх fradrag</small></span><strong class="minus">' + minusMoney(m.aSkat) + '</strong></div>' +
+        '<div class="b-row total"><span>Чистыми</span><strong>' + fmtMoney(m.net) + '</strong></div>' +
+      '</div>' +
+      '<div class="divider"></div>' +
+      '<div class="row-between"><span class="label">Fradrag осталось</span><strong class="accent-text">' + fmtMoney(m.fradragRemaining) + '</strong></div>' +
+      '<div class="progress" role="progressbar" aria-label="Использовано fradrag" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '"><span style="width:' + pct.toFixed(2) + '%"></span></div>' +
+      '<div class="muted small">Доступно ' + fmtMoney(eff) + ' · использовано ' + fmtMoney(m.fradragUsed) + other + '</div>' +
+      '<p class="muted small mt-10">A-skat = max(0, брутто − AM − fradrag) × ' + plainNumber(m.aSkatPercent) + '%. Fradrag действует один раз на календарный месяц.</p>' +
+      '</section>';
+  }
+
+  function renderStats() {
+    const root = document.getElementById('tab-stats');
+    if (!root) return;
+    const anchor = (state.statsAnchor instanceof Date && !isNaN(state.statsAnchor)) ? state.statsAnchor : new Date();
+    const period = getPeriod(state.statsType, anchor);
+    const current = getPeriod(state.statsType, new Date());
+    const sessions = state.sessions.filter(function (s) {
+      return s.start >= period.start.getTime() && s.start < period.end.getTime();
+    });
+    const stats = computeStats(sessions);
+    let monthTax = null;
+    if (state.statsType === 'month') {
+      monthTax = computeMonthTax(period.start.getFullYear(), period.start.getMonth());
+      stats.net = monthTax.net;
+      const hours = stats.ms / 3600000;
+      stats.netPerHour = hours > 0 ? stats.net / hours : 0;
+    }
+    const canNext = period.start.getTime() < current.start.getTime();
+    const isCurrent = period.start.getTime() === current.start.getTime();
+    const types = [['day', 'День'], ['week', 'Неделя'], ['half', 'Полмесяца'], ['month', 'Месяц']];
+    const segmented = types.map(function (t) {
+      const active = state.statsType === t[0];
+      return '<button type="button" role="tab" aria-selected="' + (active ? 'true' : 'false') + '" class="' + (active ? 'active' : '') + '" data-action="stats-type" data-type="' + t[0] + '">' + t[1] + '</button>';
+    }).join('');
+    let html = '<div class="segmented" role="tablist" aria-label="Период">' + segmented + '</div>' +
+      '<div class="period-nav">' +
+        '<button type="button" class="nav-arrow" data-action="stats-prev" aria-label="Предыдущий период">‹</button>' +
+        '<div class="period-center"><div class="period-title">' + period.title + '</div><div class="period-sub">' + period.subtitle + '</div></div>' +
+        '<button type="button" class="nav-arrow" data-action="stats-next" aria-label="Следующий период"' + (canNext ? '' : ' disabled') + '>›</button>' +
+      '</div>';
+    if (!isCurrent) {
+      html += '<div class="current-row"><button type="button" class="chip-btn" data-action="stats-current">Вернуться к текущему периоду</button></div>';
+    }
+    html += '<section class="card">' +
+      '<div class="card-head"><h2>Итого за период</h2><span class="pill">' + stats.count + ' ' + plural(stats.count, ['смена', 'смены', 'смен']) + '</span></div>' +
+      statsTilesHtml(stats) +
+      (state.active ? '<p class="muted small mt-10">Активная смена не входит в расчёт, пока не нажат Check out.</p>' : '') +
+      '</section>';
+    if (monthTax) html += monthTaxCardHtml(monthTax);
+    root.innerHTML = html;
+  }
+
+  /* ---------- Settings tab ---------- */
+
+  function renderSettings() {
+    const root = document.getElementById('tab-settings');
+    if (!root) return;
+    const s = state.settings;
+    const eff = getEffectiveFradrag(s);
+    root.innerHTML =
+      '<form class="card settings-card" data-form="settings" novalidate>' +
+        '<div class="card-head"><h2>Налоги и fradrag</h2></div>' +
+        '<p class="muted small mb-14">Изменения применяются ко всем месяцам при пересчёте.</p>' +
+        '<div class="field-row">' +
+          '<label class="field"><span>AM-bidrag, %</span><input type="text" name="amPercent" inputmode="decimal" autocomplete="off" value="' + plainNumber(s.amPercent) + '"></label>' +
+          '<label class="field"><span>A-skat, %</span><input type="text" name="aSkatPercent" inputmode="decimal" autocomplete="off" value="' + plainNumber(s.aSkatPercent) + '"></label>' +
+        '</div>' +
+        '<label class="field"><span>Fradrag в месяц, DKK</span><input type="text" name="fradragMonthly" inputmode="decimal" autocomplete="off" value="' + plainNumber(s.fradragMonthly) + '"></label>' +
+        '<label class="field"><span>Fradrag уже использован на другой работе, DKK<small>Вычитается из месячного fradrag. По умолчанию 0.</small></span><input type="text" name="fradragUsedOther" inputmode="decimal" autocomplete="off" value="' + plainNumber(s.fradragUsedOther) + '"></label>' +
+        '<div class="hint-box">Доступный fradrag: <strong id="settings-fradrag-preview">' + fmtMoney(eff) + '</strong><br><span class="muted">AM-bidrag берётся со всего дохода, включая чаевые. Fradrag вычитается после AM-bidrag и действует один раз на календарный месяц.</span></div>' +
+        '<div class="form-error" role="alert" hidden></div>' +
+        '<button type="submit" class="btn btn-primary" style="margin-top:14px">Сохранить настройки</button>' +
+      '</form>' +
+      '<section class="card">' +
+        '<div class="card-head"><h2>Данные</h2></div>' +
+        '<p class="muted small mb-14">Смены и настройки хранятся только на этом устройстве (localStorage). Сделай резервную копию, чтобы не потерять данные.</p>' +
+        '<div class="stack">' +
+          '<button type="button" class="btn btn-outline" data-action="backup">' + ICONS.download + '<span>Скачать резервную копию</span></button>' +
+          '<button type="button" class="btn btn-outline" data-action="restore">' + ICONS.upload + '<span>Восстановить</span></button>' +
+          '<button type="button" class="btn btn-danger-ghost" data-action="clear-all">Удалить все данные</button>' +
+        '</div>' +
+        '<input id="restore-input" type="file" accept="application/json,.json" hidden>' +
+      '</section>' +
+      '<section class="card info-card">' +
+        '<div class="card-head"><h2>Как считается</h2></div>' +
+        '<div class="formula">AM = брутто × ' + plainNumber(s.amPercent) + '%</div>' +
+        '<div class="formula">A-skat = max(0, брутто − AM − fradrag) × ' + plainNumber(s.aSkatPercent) + '%</div>' +
+        '<div class="formula">Чистыми = брутто − AM − A-skat</div>' +
+        '<p class="muted small mt-10">Брутто = заработок + чаевые. Чистыми за смену или день = брутто × (чистыми за месяц ÷ брутто за месяц). Неделя считается с понедельника по воскресенье. Половины месяца: 1–15 и 16–конец.</p>' +
+      '</section>';
+  }
+
+  function updateSettingsPreview() {
+    const form = document.querySelector('form[data-form="settings"]');
+    const el = document.getElementById('settings-fradrag-preview');
+    if (!form || !el) return;
+    const monthly = parseAmount(String(form.elements.fradragMonthly.value || ''));
+    const used = parseOptionalAmount(form.elements.fradragUsedOther.value);
+    if (Number.isFinite(monthly) && Number.isFinite(used)) {
+      el.textContent = fmtMoney(Math.max(0, monthly - used));
+    } else {
+      el.textContent = '—';
+    }
+  }
+
+  function updateHeaderDate() {
+    const el = document.getElementById('header-date');
+    if (!el) return;
+    const d = new Date();
+    el.textContent = d.getDate() + ' ' + MONTHS_SHORT[d.getMonth()];
+  }
+
+  function applyTab(tab, shouldScroll) {
+    const tabs = ['shifts', 'stats', 'settings'];
+    if (tabs.indexOf(tab) === -1) tab = 'shifts';
+    state.tab = tab;
+    const panels = document.querySelectorAll('.tab-panel');
+    for (let i = 0; i < panels.length; i++) {
+      panels[i].classList.toggle('hidden', panels[i].id !== 'tab-' + tab);
+    }
+    const btns = document.querySelectorAll('.tab-btn');
+    for (let j = 0; j < btns.length; j++) {
+      const active = btns[j].dataset.tab === tab;
+      btns[j].classList.toggle('active', active);
+      btns[j].setAttribute('aria-current', active ? 'page' : 'false');
+    }
+    if (tab === 'shifts') renderShifts();
+    else if (tab === 'stats') renderStats();
+    else renderSettings();
+    if (shouldScroll !== false) window.scrollTo(0, 0);
+  }
+
+  /* ---------- Toast & modal sheet ---------- */
+
+  let toastTimer = null;
+  function toast(message, duration) {
+    const ms = duration || 2600;
+    let el = document.getElementById('toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'toast';
+      el.className = 'toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+    }
+    el.textContent = message;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, ms);
+  }
+
+  function openSheet(innerHtml) {
+    const root = document.getElementById('modal-root');
+    if (!root) return;
+    root.innerHTML = '<div class="sheet-backdrop"><div class="sheet" role="dialog" aria-modal="true" tabindex="-1">' + innerHtml + '</div></div>';
+    document.documentElement.classList.add('sheet-open');
+    setTimeout(function () {
+      const sheet = root.querySelector('.sheet');
+      if (!sheet) return;
+      const textInput = sheet.querySelector('input[type="text"]');
+      if (textInput) {
+        try { textInput.focus(); } catch (e) { /* ignore */ }
+      } else {
+        try { sheet.focus(); } catch (e) { /* ignore */ }
+      }
+    }, 80);
+  }
+
+  function closeSheet() {
+    const root = document.getElementById('modal-root');
+    if (root) root.innerHTML = '';
+    document.documentElement.classList.remove('sheet-open');
+    pendingConfirm = null;
+    pendingRestore = null;
+  }
+
+  function setFormError(form, message, input) {
+    const el = form.querySelector('.form-error');
+    if (el) {
+      el.textContent = message;
+      el.hidden = false;
+    }
+    if (input) {
+      input.setAttribute('aria-invalid', 'true');
+      try { input.focus(); } catch (e) { /* ignore */ }
+    }
+  }
+
+  function clearFormError(form) {
+    const el = form.querySelector('.form-error');
+    if (el) { el.textContent = ''; el.hidden = true; }
+    const inputs = form.querySelectorAll('[aria-invalid]');
+    for (let i = 0; i < inputs.length; i++) inputs[i].removeAttribute('aria-invalid');
+  }
+
+  function localInputValue(ms) {
+    const d = new Date(ms);
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + 'T' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function localInputToMs(value) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(String(value || ''));
+    if (!m) return NaN;
+    const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]), h = Number(m[4]), mi = Number(m[5]);
+    const date = new Date(y, mo - 1, d, h, mi, 0, 0);
+    if (date.getFullYear() !== y || date.getMonth() !== mo - 1 || date.getDate() !== d || date.getHours() !== h || date.getMinutes() !== mi) return NaN;
+    return date.getTime();
+  }
+
+  /* ---------- Sheets ---------- */
+
+  function openCheckoutSheet() {
+    if (!state.active) { toast('Активная смена не найдена'); return; }
+    const now = Date.now();
+    const startTs = state.active.start;
+    const st = new Date(startTs);
+    const html =
+      '<form class="sheet-form" data-form="checkout" novalidate>' +
+        '<div class="sheet-handle"></div>' +
+        '<div class="sheet-head"><h2>Завершить смену</h2><button type="button" class="sheet-close" data-action="close-sheet" aria-label="Закрыть">×</button></div>' +
+        '<div class="sheet-summary">' +
+          '<div><span>Начало</span><strong>' + st.getDate() + ' ' + MONTHS_SHORT[st.getMonth()] + ', ' + fmtTime(startTs) + '</strong></div>' +
+          '<div><span>Окончание</span><strong>сейчас, ' + fmtTime(now) + '</strong></div>' +
+          '<div><span>Длительность</span><strong>' + formatDuration(Math.max(0, now - startTs)) + '</strong></div>' +
+        '</div>' +
+        '<label class="field"><span>Заработок за смену, DKK<small>грязными, без чаевых</small></span><input type="text" name="base" inputmode="decimal" placeholder="0,00" autocomplete="off" enterkeyhint="next"></label>' +
+        '<label class="field"><span>Чаевые, DKK<small>можно 0</small></span><input type="text" name="tip" inputmode="decimal" placeholder="0" autocomplete="off" value="0" enterkeyhint="done"></label>' +
+        '<div class="hint-box">AM-bidrag (' + plainNumber(state.settings.amPercent) + '%) удерживается со всей суммы, включая чаевые. Налоги и fradrag за месяц пересчитаются автоматически.</div>' +
+        '<div class="form-error" role="alert" hidden></div>' +
+        '<div class="form-actions">' +
+          '<button type="button" class="btn btn-ghost" data-action="close-sheet">Отмена</button>' +
+          '<button type="submit" class="btn btn-primary">Сохранить</button>' +
+        '</div>' +
+      '</form>';
+    openSheet(html);
+  }
+
+  function openSessionSheet(sessionId) {
+    let existing = null;
+    if (sessionId) {
+      existing = state.sessions.find(function (s) { return s.id === sessionId; });
+      if (!existing) { toast('Смена не найдена'); return; }
+    }
+    let startTs, endTs;
+    if (existing) {
+      startTs = existing.start;
+      endTs = existing.end;
+    } else {
+      const now = Date.now();
+      endTs = Math.floor(now / 60000) * 60000;
+      startTs = Math.floor((endTs - 2 * 3600000) / (5 * 60000)) * (5 * 60000);
+      if (startTs >= endTs) startTs = endTs - 3600000;
+    }
+    const title = existing ? 'Редактировать смену' : 'Добавить смену';
+    const submitLabel = existing ? 'Сохранить' : 'Добавить';
+    const html =
+      '<form class="sheet-form" data-form="session" data-id="' + (existing ? esc(existing.id) : '') + '" novalidate>' +
+        '<div class="sheet-handle"></div>' +
+        '<div class="sheet-head"><h2>' + title + '</h2><button type="button" class="sheet-close" data-action="close-sheet" aria-label="Закрыть">×</button></div>' +
+        '<p class="muted small mb-14">Смена учитывается в тот день, когда началась. Если работа была через полночь, укажи дату окончания следующим днём.</p>' +
+        '<label class="field"><span>Начало</span><input type="datetime-local" name="start" value="' + localInputValue(startTs) + '" required></label>' +
+        '<label class="field"><span>Окончание</span><input type="datetime-local" name="end" value="' + localInputValue(endTs) + '" required></label>' +
+        '<label class="field"><span>Заработок, DKK<small>грязными, без чаевых</small></span><input type="text" name="base" inputmode="decimal" placeholder="0,00" autocomplete="off" value="' + (existing ? plainNumber(existing.base) : '') + '"></label>' +
+        '<label class="field"><span>Чаевые, DKK<small>можно 0</small></span><input type="text" name="tip" inputmode="decimal" placeholder="0" autocomplete="off" value="' + (existing ? plainNumber(existing.tip) : '0') + '"></label>' +
+        '<div class="form-error" role="alert" hidden></div>' +
+        '<div class="form-actions">' +
+          '<button type="button" class="btn btn-ghost" data-action="close-sheet">Отмена</button>' +
+          '<button type="submit" class="btn btn-primary">' + submitLabel + '</button>' +
+        '</div>' +
+      '</form>';
+    openSheet(html);
+  }
+
+  function openConfirmSheet(opts) {
+    pendingConfirm = { action: opts.action, id: opts.id || null };
+    const btnClass = opts.confirmClass || 'btn-primary';
+    openSheet(
+      '<form class="sheet-form" data-form="confirm">' +
+        '<div class="sheet-handle"></div>' +
+        '<div class="sheet-head"><h2>' + opts.title + '</h2><button type="button" class="sheet-close" data-action="close-sheet" aria-label="Закрыть">×</button></div>' +
+        '<p class="sheet-text">' + opts.text + '</p>' +
+        '<div class="form-actions">' +
+          '<button type="button" class="btn btn-ghost" data-action="close-sheet">Отмена</button>' +
+          '<button type="submit" class="btn ' + btnClass + '">' + opts.confirmLabel + '</button>' +
+        '</div>' +
+      '</form>'
+    );
+  }
+
+  function openMessageSheet(title, text) {
+    pendingConfirm = null;
+    openSheet(
+      '<div class="sheet-form">' +
+        '<div class="sheet-handle"></div>' +
+        '<div class="sheet-head"><h2>' + esc(title) + '</h2><button type="button" class="sheet-close" data-action="close-sheet" aria-label="Закрыть">×</button></div>' +
+        '<p class="sheet-text">' + esc(text) + '</p>' +
+        '<div class="form-actions single"><button type="button" class="btn btn-primary" data-action="close-sheet">Понятно</button></div>' +
+      '</div>'
+    );
+  }
+
+  /* ---------- Form handlers ---------- */
+
+  function handleCheckout(form) {
+    clearFormError(form);
+    if (!state.active) { closeSheet(); toast('Активная смена не найдена'); return; }
+    const baseInput = form.elements.namedItem('base');
+    const tipInput = form.elements.namedItem('tip');
+    const base = parseAmount(baseInput.value);
+    const tip = parseOptionalAmount(tipInput.value);
+    if (!Number.isFinite(base)) {
+      setFormError(form, 'Укажи заработок за смену числом, например 1234,50', baseInput);
+      return;
+    }
+    if (!Number.isFinite(tip)) {
+      setFormError(form, 'Чаевые должны быть числом 0 или больше', tipInput);
+      return;
+    }
+    const startTs = state.active.start;
+    const endTs = Math.max(Date.now(), startTs);
+    const session = { id: makeId(), start: startTs, end: endTs, base: round2(base), tip: round2(tip) };
+    state.sessions.push(session);
+    state.active = null;
+    saveSessions();
+    saveActive();
+    closeSheet();
+    renderShifts();
+    if (state.tab === 'stats') renderStats();
+    toast('Смена сохранена: ' + fmtMoney(session.base + session.tip));
+  }
+
+  function handleSessionSubmit(form) {
+    clearFormError(form);
+    const id = form.dataset.id || '';
+    const startInput = form.elements.namedItem('start');
+    const endInput = form.elements.namedItem('end');
+    const baseInput = form.elements.namedItem('base');
+    const tipInput = form.elements.namedItem('tip');
+    const startTs = localInputToMs(startInput.value);
+    const endTs = localInputToMs(endInput.value);
+    const base = parseAmount(baseInput.value);
+    const tip = parseOptionalAmount(tipInput.value);
+    if (!Number.isFinite(startTs)) {
+      setFormError(form, 'Укажи дату и время начала', startInput);
+      return;
+    }
+    if (!Number.isFinite(endTs)) {
+      setFormError(form, 'Укажи дату и время окончания', endInput);
+      return;
+    }
+    if (endTs <= startTs) {
+      setFormError(form, 'Окончание должно быть позже начала. Для смены через полночь выбери следующую дату.', endInput);
+      return;
+    }
+    if (!Number.isFinite(base)) {
+      setFormError(form, 'Укажи заработок числом, например 1234,50', baseInput);
+      return;
+    }
+    if (!Number.isFinite(tip)) {
+      setFormError(form, 'Чаевые должны быть числом 0 или больше', tipInput);
+      return;
+    }
+    const idx = id ? state.sessions.findIndex(function (s) { return s.id === id; }) : -1;
+    const session = {
+      id: idx >= 0 ? id : makeId(),
+      start: startTs, end: endTs, base: round2(base), tip: round2(tip)
+    };
+    if (idx >= 0) state.sessions[idx] = session;
+    else state.sessions.push(session);
+    saveSessions();
+    closeSheet();
+    renderShifts();
+    renderStats();
+    renderSettings();
+    toast(idx >= 0 ? 'Смена обновлена' : 'Смена добавлена');
+  }
+
+  function handleSettingsSubmit(form) {
+    clearFormError(form);
+    const amInput = form.elements.namedItem('amPercent');
+    const askatInput = form.elements.namedItem('aSkatPercent');
+    const monthlyInput = form.elements.namedItem('fradragMonthly');
+    const usedInput = form.elements.namedItem('fradragUsedOther');
+    const am = parseAmount(amInput.value);
+    const askat = parseAmount(askatInput.value);
+    const monthly = parseAmount(monthlyInput.value);
+    const used = parseOptionalAmount(usedInput.value);
+    if (!Number.isFinite(am)) { setFormError(form, 'AM-bidrag должен быть числом от 0 до 100', amInput); return; }
+    if (!Number.isFinite(askat)) { setFormError(form, 'A-skat должен быть числом от 0 до 100', askatInput); return; }
+    if (am > 100 || askat > 100) { setFormError(form, 'Ставка не может быть больше 100%', am > 100 ? amInput : askatInput); return; }
+    if (!Number.isFinite(monthly)) { setFormError(form, 'Fradrag в месяц должен быть числом 0 или больше', monthlyInput); return; }
+    if (!Number.isFinite(used)) { setFormError(form, 'Использованный fradrag должен быть числом 0 или больше', usedInput); return; }
+    state.settings = sanitizeSettings({
+      amPercent: am, aSkatPercent: askat,
+      fradragMonthly: monthly, fradragUsedOther: used
+    });
+    saveSettings();
+    renderSettings();
+    renderShifts();
+    renderStats();
+    toast('Настройки сохранены');
+  }
+
+  /* ---------- Backup / restore ---------- */
+
+  function downloadBackup() {
+    const data = {
+      app: 'wolt-courier-dk',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      settings: state.settings,
+      sessions: state.sessions,
+      active: state.active
+    };
+    try {
+      const json = JSON.stringify(data, null, 2);
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'wolt-backup-' + dateKey(new Date()) + '.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2500);
+      toast('Резервная копия скачана');
+    } catch (e) {
+      toast('Не удалось создать файл резервной копии', 4000);
+    }
+  }
+
+  function validateBackup(data) {
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+      throw new Error('Файл не похож на резервную копию.');
+    }
+    if (!Array.isArray(data.sessions)) {
+      throw new Error('В файле нет списка смен.');
+    }
+    const sessions = [];
+    const seen = new Set();
+    for (let i = 0; i < data.sessions.length; i++) {
+      const s = sanitizeSession(data.sessions[i]);
+      if (!s) throw new Error('В файле найдена повреждённая запись смены.');
+      if (seen.has(s.id)) {
+        do { s.id = makeId(); } while (seen.has(s.id));
+      }
+      seen.add(s.id);
+      sessions.push(s);
+    }
+    const settings = sanitizeSettings(data.settings);
+    let active = null;
+    if (data.active !== undefined && data.active !== null) {
+      active = sanitizeActive(data.active);
+      if (!active) throw new Error('В файле повреждена активная смена.');
+    }
+    return { sessions: sessions, settings: settings, active: active };
+  }
+
+  function handleRestoreFile(file) {
+    const reader = new FileReader();
+    reader.onload = function () {
+      let data;
+      try {
+        data = JSON.parse(String(reader.result));
+      } catch (parseErr) {
+        openMessageSheet('Не удалось восстановить', 'Файл повреждён: это не корректный JSON.');
+        return;
+      }
+      try {
+        const parsed = validateBackup(data);
+        pendingRestore = parsed;
+        const n = parsed.sessions.length;
+        const activeNote = parsed.active
+          ? '<br><br>В копии есть активная смена — она тоже будет восстановлена.'
+          : '';
+        openConfirmSheet({
+          action: 'restore',
+          title: 'Восстановить данные?',
+          text: 'Текущие смены (' + state.sessions.length + ') и настройки будут заменены данными из копии. Смен в копии: ' + n + '.' + activeNote,
+          confirmLabel: 'Восстановить',
+          confirmClass: 'btn-primary'
+        });
+      } catch (err) {
+        openMessageSheet('Не удалось восстановить', err && err.message ? err.message : 'Файл повреждён или имеет неверный формат.');
+      }
+    };
+    reader.onerror = function () {
+      openMessageSheet('Не удалось открыть файл', 'Попробуй выбрать файл ещё раз.');
+    };
+    reader.readAsText(file);
+  }
+
+  /* ---------- Actions ---------- */
+
+  function checkIn() {
+    if (state.active) return;
+    state.active = { start: Date.now() };
+    saveActive();
+    renderShifts();
+    renderStats();
+    toast('Смена начата');
+  }
+
+  function requestDeleteSession(id) {
+    const s = state.sessions.find(function (x) { return x.id === id; });
+    if (!s) { toast('Смена не найдена'); return; }
+    const d = new Date(s.start);
+    openConfirmSheet({
+      action: 'delete-session',
+      id: id,
+      title: 'Удалить смену?',
+      text: 'Смена от ' + d.getDate() + ' ' + MONTHS_GEN[d.getMonth()] + ' (' + fmtTime(s.start) + '–' + fmtTime(s.end) + ') на ' + fmtMoney(s.base + s.tip) + ' будет удалена безвозвратно.',
+      confirmLabel: 'Удалить',
+      confirmClass: 'btn-checkout'
+    });
+  }
+
+  function handleConfirmSubmit() {
+    const pending = pendingConfirm;
+    if (!pending) { closeSheet(); return; }
+    if (pending.action === 'delete-session') {
+      const id = pending.id;
+      state.sessions = state.sessions.filter(function (s) { return s.id !== id; });
+      saveSessions();
+      closeSheet();
+      renderShifts();
+      renderStats();
+      toast('Смена удалена');
+    } else if (pending.action === 'discard-active') {
+      state.active = null;
+      saveActive();
+      closeSheet();
+      renderShifts();
+      renderStats();
+      toast('Смена отменена');
+    } else if (pending.action === 'clear-all') {
+      state.sessions = [];
+      state.active = null;
+      state.settings = Object.assign({}, DEFAULT_SETTINGS);
+      state.statsAnchor = startOfDay(new Date());
+      saveSessions();
+      saveSettings();
+      saveActive();
+      closeSheet();
+      renderShifts();
+      renderStats();
+      renderSettings();
+      toast('Все данные удалены');
+    } else if (pending.action === 'restore') {
+      const restore = pendingRestore;
+      if (!restore) { closeSheet(); return; }
+      state.sessions = restore.sessions;
+      state.settings = restore.settings;
+      state.active = restore.active;
+      state.statsAnchor = startOfDay(new Date());
+      saveSessions();
+      saveSettings();
+      saveActive();
+      closeSheet();
+      renderShifts();
+      renderStats();
+      renderSettings();
+      toast('Данные восстановлены');
+    } else {
+      closeSheet();
+    }
+  }
+
+  /* ---------- Live timer & day rollover ---------- */
+
+  function updateTimerUI() {
+    if (!state.active) return;
+    const el = document.getElementById('active-timer');
+    if (el) el.textContent = formatTimer(Date.now() - state.active.start);
+  }
+
+  function checkDayRollover() {
+    const now = new Date();
+    const key = dateKey(now);
+    if (key !== lastDayKey) {
+      lastDayKey = key;
+      updateHeaderDate();
+      if (state.tab === 'shifts') renderShifts();
+      else if (state.tab === 'stats') renderStats();
+    }
+  }
+
+  function startTicker() {
+    setInterval(function () {
+      if (state.active) updateTimerUI();
+      checkDayRollover();
+    }, 1000);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') {
+        if (state.active) updateTimerUI();
+        checkDayRollover();
+      }
+    });
+  }
+
+  /* ---------- Events ---------- */
+
+  document.addEventListener('click', function (e) {
+    const rawTarget = e.target;
+    if (rawTarget && rawTarget.classList && rawTarget.classList.contains('sheet-backdrop')) {
+      closeSheet();
+      return;
+    }
+    const el = rawTarget && rawTarget.closest ? rawTarget.closest('[data-action]') : null;
+    if (!el || el.disabled) return;
+    const action = el.dataset.action;
+    if (action === 'tab') {
+      applyTab(el.dataset.tab);
+    } else if (action === 'checkin') {
+      checkIn();
+    } else if (action === 'checkout') {
+      openCheckoutSheet();
+    } else if (action === 'discard-active') {
+      openConfirmSheet({
+        action: 'discard-active',
+        title: 'Отменить смену?',
+        text: 'Активная смена не будет сохранена.',
+        confirmLabel: 'Отменить смену',
+        confirmClass: 'btn-checkout'
+      });
+    } else if (action === 'add-manual') {
+      openSessionSheet(null);
+    } else if (action === 'edit-session') {
+      openSessionSheet(el.dataset.id);
+    } else if (action === 'delete-session') {
+      requestDeleteSession(el.dataset.id);
+    } else if (action === 'close-sheet') {
+      closeSheet();
+    } else if (action === 'stats-type') {
+      state.statsType = el.dataset.type || 'week';
+      state.statsAnchor = startOfDay(new Date());
+      renderStats();
+    } else if (action === 'stats-prev') {
+      state.statsAnchor = shiftPeriod(state.statsType, state.statsAnchor, -1);
+      renderStats();
+    } else if (action === 'stats-next') {
+      const next = shiftPeriod(state.statsType, state.statsAnchor, 1);
+      const curStart = getPeriod(state.statsType, new Date()).start.getTime();
+      if (getPeriod(state.statsType, next).start.getTime() <= curStart) {
+        state.statsAnchor = next;
+        renderStats();
+      }
+    } else if (action === 'stats-current') {
+      state.statsAnchor = startOfDay(new Date());
+      renderStats();
+    } else if (action === 'backup') {
+      downloadBackup();
+    } else if (action === 'restore') {
+      const input = document.getElementById('restore-input');
+      if (input) { input.value = ''; input.click(); }
+    } else if (action === 'clear-all') {
+      openConfirmSheet({
+        action: 'clear-all',
+        title: 'Удалить все данные?',
+        text: 'Все смены, активная смена и настройки будут удалены с этого устройства. Резервная копия автоматически не создаётся.',
+        confirmLabel: 'Удалить всё',
+        confirmClass: 'btn-checkout'
+      });
+    }
+  });
+
+  document.addEventListener('submit', function (e) {
+    const form = e.target && e.target.closest ? e.target.closest('form[data-form]') : null;
+    if (!form) return;
+    e.preventDefault();
+    const kind = form.dataset.form;
+    if (kind === 'checkout') handleCheckout(form);
+    else if (kind === 'session') handleSessionSubmit(form);
+    else if (kind === 'settings') handleSettingsSubmit(form);
+    else if (kind === 'confirm') handleConfirmSubmit();
+  });
+
+  document.addEventListener('input', function (e) {
+    const t = e.target;
+    if (!t || !t.getAttribute) return;
+    if (t.hasAttribute('aria-invalid')) {
+      t.removeAttribute('aria-invalid');
+      const form = t.closest ? t.closest('form') : null;
+      if (form) {
+        const err = form.querySelector('.form-error');
+        if (err) { err.hidden = true; err.textContent = ''; }
+      }
+    }
+    if (t.closest && t.closest('form[data-form="settings"]')) updateSettingsPreview();
+  });
+
+  document.addEventListener('change', function (e) {
+    const t = e.target;
+    if (t && t.id === 'restore-input') {
+      const file = t.files && t.files[0];
+      t.value = '';
+      if (file) handleRestoreFile(file);
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && document.querySelector('.sheet-backdrop')) closeSheet();
+  });
+
+  /* ---------- Init ---------- */
+
+  function init() {
+    updateHeaderDate();
+    applyTab('shifts', false);
+    startTicker();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  if (!('serviceWorker' in navigator)) return;
+
+  window.addEventListener('load', function () {
+    var hadController = !!navigator.serviceWorker.controller;
+    var reloading = false;
+
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!hadController || reloading) return;
+      reloading = true;
+      window.location.reload();
+    });
+
+    navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).then(function (registration) {
+      function checkForUpdate() {
+        if (navigator.onLine === false) return;
+        registration.update().catch(function () {});
+      }
+      checkForUpdate();
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') checkForUpdate();
+      });
+      window.addEventListener('online', checkForUpdate);
+    }).catch(function () {});
+  });
+})();
+</script>
+</body>
+</html>
