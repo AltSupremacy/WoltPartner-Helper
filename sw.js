@@ -1,7 +1,7 @@
 /* Service worker для офлайн-работы приложения.
    Все пути строятся относительно расположения sw.js, поэтому работает и в подпапке GitHub Pages. */
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE_PREFIX = 'wolt-courier-cache-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 

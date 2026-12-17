@@ -251,10 +251,38 @@
   .day-rates { margin: 0 2px 10px; font-size: 12px; line-height: 1.45; }
   .cards-stack { display: flex; flex-direction: column; gap: 10px; }
   .session-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 14px 14px 13px; box-shadow: 0 8px 24px rgba(0, 0, 0, .18); }
+  .session-card.pending { border-color: rgba(255, 176, 32, .28); }
   .session-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
   .session-time { font-size: 17px; font-weight: 760; letter-spacing: -.01em; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .session-dur { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
   .badge-day { font-size: 11px; font-weight: 700; color: #ffcf70; background: rgba(255, 176, 32, .12); border: 1px solid rgba(255, 176, 32, .25); padding: 2px 6px; border-radius: 999px; white-space: nowrap; }
+  .badge-pending {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 750; color: #ffd27a;
+    background: rgba(255, 176, 32, .14); border: 1px solid rgba(255, 176, 32, .38);
+    padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .badge-pending::before { content: "!"; display: inline-grid; place-items: center; width: 13px; height: 13px; border-radius: 50%; background: var(--yellow); color: #2a1b00; font-size: 10px; font-weight: 900; line-height: 1; }
+  .pending-banner {
+    appearance: none; -webkit-appearance: none; border: 1px solid rgba(255, 176, 32, .42);
+    width: 100%; display: flex; align-items: center; gap: 12px; text-align: left;
+    background: linear-gradient(135deg, rgba(255, 176, 32, .2), rgba(255, 176, 32, .06));
+    border-radius: 18px; padding: 13px 14px; cursor: pointer; color: #ffd27a;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .2); transition: transform .08s ease, filter .15s ease;
+  }
+  .pending-banner:active { transform: scale(.99); }
+  .pending-banner-icon {
+    width: 36px; height: 36px; flex: 0 0 36px; border-radius: 12px; display: grid; place-items: center;
+    background: rgba(255, 176, 32, .22); border: 1px solid rgba(255, 176, 32, .4);
+    color: #ffd27a; font-size: 20px; font-weight: 900; line-height: 1;
+  }
+  .pending-banner-icon svg { width: 20px; height: 20px; }
+  .pending-banner-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .pending-banner-text strong { font-size: 15px; font-weight: 760; letter-spacing: -.01em; }
+  .pending-banner-text span { font-size: 12px; color: #e9cd96; }
+  .pending-banner-arrow { flex: 0 0 auto; font-size: 26px; line-height: 1; color: #ffcf70; }
+  .chip-pending { color: #ffd27a; background: rgba(255, 176, 32, .1); border-color: rgba(255, 176, 32, .3); }
+  .session-pending-note { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
   .icon-actions { display: flex; gap: 6px; flex: 0 0 auto; }
   .icon-btn {
     width: 42px; height: 42px; border-radius: 13px; border: 1px solid var(--border);
@@ -298,6 +326,7 @@
   .form-error { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 95, 109, .12); border: 1px solid rgba(255, 95, 109, .3); color: #ffb4bb; font-size: 13px; line-height: 1.4; }
   .hint-box { margin: 12px 0 0; padding: 11px 12px; border-radius: 14px; background: rgba(0, 210, 235, .06); border: 1px solid rgba(0, 210, 235, .14); font-size: 12.5px; line-height: 1.45; color: var(--text-2); }
   .hint-box strong { color: var(--accent); }
+  .hint-box.pending-hint { background: rgba(255, 176, 32, .07); border-color: rgba(255, 176, 32, .24); color: #ffd27a; }
   .formula { padding: 9px 11px; border-radius: 12px; background: var(--surface-2); font-size: 13px; color: var(--text-2); font-variant-numeric: tabular-nums; }
   .formula + .formula { margin-top: 7px; }
   .stack { display: flex; flex-direction: column; gap: 10px; }
@@ -431,7 +460,8 @@
     trash: '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>',
     download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>',
     upload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M4 20h16"/></svg>',
-    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5"/><circle cx="12" cy="16.6" r=".6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="9"/></svg>'
   };
 
   /* ---------- Utility: dates, numbers, text ---------- */
@@ -455,10 +485,25 @@
     return (neg ? '−' : '') + parts.join(',');
   }
   function fmtMoney(n) { return formatNumber(n, 2) + '\u00A0DKK'; }
-  function fmtRate(n) { return formatNumber(n, 2) + '\u00A0DKK/ч'; }
+  function fmtRate(n) { return Number.isFinite(n) ? formatNumber(n, 2) + '\u00A0DKK/ч' : '—'; }
   function moneyHtml(n) { return formatNumber(n, 2) + ' <span class="unit">DKK</span>'; }
-  function rateHtml(n) { return formatNumber(n, 2) + ' <span class="unit">DKK/ч</span>'; }
+  function rateHtml(n) { return Number.isFinite(n) ? formatNumber(n, 2) + ' <span class="unit">DKK/ч</span>' : '—'; }
   function plainNumber(n) { return String(Number.isFinite(n) ? round2(n) : '').replace('.', ','); }
+
+  const MIN_RATE_MS = 60000;
+  function hasAmount(s) {
+    return !!s && typeof s.base === 'number' && Number.isFinite(s.base);
+  }
+  function sessionGross(s) {
+    return hasAmount(s) ? s.base + (Number(s.tip) || 0) : 0;
+  }
+  function rateHtmlOrDash(n) {
+    return Number.isFinite(n) ? rateHtml(n) : '—';
+  }
+  function moneyHtmlOrDash(n, stats) {
+    if (stats && stats.count > 0 && stats.paidCount === 0) return '—';
+    return moneyHtml(n);
+  }
 
   function formatDuration(ms) {
     const totalMin = Math.max(0, Math.floor(ms / 60000));
@@ -541,13 +586,29 @@
     if (!raw || typeof raw !== 'object') return null;
     const start = Number(raw.start);
     const end = Number(raw.end);
-    const base = Number(raw.base);
-    const tip = raw.tip === undefined || raw.tip === null || raw.tip === '' ? 0 : Number(raw.tip);
-    if (![start, end, base, tip].every(Number.isFinite)) return null;
-    if (start <= 0 || end < start || base < 0 || tip < 0) return null;
+    if (!Number.isFinite(start) || !Number.isFinite(end)) return null;
+    if (start <= 0 || end < start) return null;
+
+    // base === null означает, что сумма ещё не введена. Старые смены с числом
+    // остаются без изменений, поэтому данные в localStorage не теряются.
+    let base = null;
+    if (raw.base !== undefined && raw.base !== null && raw.base !== '') {
+      base = Number(raw.base);
+      if (!Number.isFinite(base) || base < 0) return null;
+      base = round2(base);
+    }
+
+    let tip = 0;
+    if (raw.tip !== undefined && raw.tip !== null && raw.tip !== '') {
+      tip = Number(raw.tip);
+      if (!Number.isFinite(tip) || tip < 0) return null;
+      tip = round2(tip);
+    }
+    if (base === null) tip = 0;
+
     return {
       id: typeof raw.id === 'string' && raw.id ? raw.id : makeId(),
-      start: start, end: end, base: round2(base), tip: round2(tip)
+      start: start, end: end, base: base, tip: tip
     };
   }
   function sanitizeActive(raw) {
@@ -606,12 +667,13 @@
   function computeMonthTax(year, monthIndex, sessions, settings) {
     const list = sessions || state.sessions;
     const s = settings || state.settings;
-    let grossSum = 0, count = 0, tipsSum = 0;
+    let grossSum = 0, count = 0, tipsSum = 0, pendingCount = 0;
     for (let i = 0; i < list.length; i++) {
       const item = list[i];
       const d = new Date(item.start);
       if (d.getFullYear() === year && d.getMonth() === monthIndex) {
-        grossSum += item.base + item.tip;
+        if (!hasAmount(item)) { pendingCount++; continue; }
+        grossSum += sessionGross(item);
         tipsSum += item.tip;
         count++;
       }
@@ -627,7 +689,7 @@
     const fradragUsed = Math.min(effectiveFradrag, fradragBase);
     const fradragRemaining = Math.max(0, effectiveFradrag - fradragBase);
     return {
-      year: year, month: monthIndex, count: count,
+      year: year, month: monthIndex, count: count, pendingCount: pendingCount,
       gross: gross, tips: round2(tipsSum), am: am, aSkat: aSkat, net: net, netFactor: netFactor,
       amPercent: s.amPercent, aSkatPercent: s.aSkatPercent,
       fradragMonthly: s.fradragMonthly, fradragUsedOther: s.fradragUsedOther,
@@ -636,12 +698,21 @@
   }
 
   function computeStats(sessions) {
-    let ms = 0, gross = 0, net = 0, tips = 0;
+    let ms = 0, paidMs = 0, gross = 0, net = 0, tips = 0;
+    let count = 0, paidCount = 0, pendingCount = 0;
     const cache = new Map();
     for (let i = 0; i < sessions.length; i++) {
       const s = sessions[i];
-      const br = s.base + s.tip;
-      ms += Math.max(0, s.end - s.start);
+      const dur = Math.max(0, s.end - s.start);
+      ms += dur;
+      count++;
+      if (!hasAmount(s)) {
+        pendingCount++;
+        continue;
+      }
+      paidCount++;
+      paidMs += dur;
+      const br = sessionGross(s);
       gross += br;
       tips += s.tip;
       const d = new Date(s.start);
@@ -653,11 +724,13 @@
       }
       net += br * m.netFactor;
     }
-    const hours = ms / 3600000;
+    const hours = paidMs / 3600000;
+    const canRate = paidCount > 0 && paidMs >= MIN_RATE_MS;
     return {
-      ms: ms, gross: round2(gross), net: round2(net), tips: round2(tips), count: sessions.length,
-      grossPerHour: hours > 0 ? gross / hours : 0,
-      netPerHour: hours > 0 ? net / hours : 0
+      ms: ms, paidMs: paidMs, gross: round2(gross), net: round2(net), tips: round2(tips),
+      count: count, paidCount: paidCount, pendingCount: pendingCount,
+      grossPerHour: canRate ? gross / hours : null,
+      netPerHour: canRate ? net / hours : null
     };
   }
 
@@ -735,11 +808,11 @@
   function statsTilesHtml(st) {
     return '<div class="tiles">' +
       '<div class="tile"><div class="label">Отработано</div><div class="value">' + formatDuration(st.ms) + '</div></div>' +
-      '<div class="tile"><div class="label">Чаевые</div><div class="value">' + moneyHtml(st.tips) + '</div></div>' +
-      '<div class="tile highlight"><div class="label">Брутто</div><div class="value">' + moneyHtml(st.gross) + '</div></div>' +
-      '<div class="tile highlight net"><div class="label">Чистыми</div><div class="value">' + moneyHtml(st.net) + '</div></div>' +
-      '<div class="tile rate"><div class="label">В час грязными</div><div class="value">' + rateHtml(st.grossPerHour) + '</div></div>' +
-      '<div class="tile rate"><div class="label">В час чистыми</div><div class="value">' + rateHtml(st.netPerHour) + '</div></div>' +
+      '<div class="tile"><div class="label">Чаевые</div><div class="value">' + moneyHtmlOrDash(st.tips, st) + '</div></div>' +
+      '<div class="tile highlight"><div class="label">Брутто</div><div class="value">' + moneyHtmlOrDash(st.gross, st) + '</div></div>' +
+      '<div class="tile highlight net"><div class="label">Чистыми</div><div class="value">' + moneyHtmlOrDash(st.net, st) + '</div></div>' +
+      '<div class="tile rate"><div class="label">В час грязными</div><div class="value">' + rateHtmlOrDash(st.grossPerHour) + '</div></div>' +
+      '<div class="tile rate"><div class="label">В час чистыми</div><div class="value">' + rateHtmlOrDash(st.netPerHour) + '</div></div>' +
       '</div>';
   }
 
@@ -787,16 +860,21 @@
 
   function sessionCardHtml(s) {
     const st = computeStats([s]);
+    const pending = !hasAmount(s);
     const startD = new Date(s.start);
     const endD = new Date(s.end);
     const dayDiff = Math.round((startOfDay(endD).getTime() - startOfDay(startD).getTime()) / 86400000);
     const plus = dayDiff > 0 ? '<span class="badge-day">+' + dayDiff + ' дн.</span>' : '';
-    const tipLine = s.tip > 0 ? '<div class="session-tip">В том числе чаевые: ' + fmtMoney(s.tip) + '</div>' : '';
-    return '<article class="session-card">' +
+    const pendingNote = pending
+      ? '<div class="session-pending-note"><span class="badge-pending">Сумма не введена</span><span class="muted small">нажми ✎, чтобы добавить заработок</span></div>'
+      : '';
+    const tipLine = !pending && s.tip > 0 ? '<div class="session-tip">В том числе чаевые: ' + fmtMoney(s.tip) + '</div>' : '';
+    return '<article class="session-card' + (pending ? ' pending' : '') + '">' +
       '<div class="session-top">' +
         '<div>' +
           '<div class="session-time">' + fmtTime(s.start) + ' – ' + fmtTime(s.end) + ' ' + plus + '</div>' +
           '<div class="session-dur">' + formatDuration(Math.max(0, s.end - s.start)) + '</div>' +
+          pendingNote +
         '</div>' +
         '<div class="icon-actions">' +
           '<button type="button" class="icon-btn" data-action="edit-session" data-id="' + esc(s.id) + '" aria-label="Редактировать смену">' + ICONS.pencil + '</button>' +
@@ -804,13 +882,13 @@
         '</div>' +
       '</div>' +
       '<div class="session-money">' +
-        '<div class="sm-item"><span class="sm-label">Брутто</span><strong>' + moneyHtml(st.gross) + '</strong></div>' +
-        '<div class="sm-item"><span class="sm-label">Чистыми</span><strong class="net-text">' + moneyHtml(st.net) + '</strong></div>' +
+        '<div class="sm-item"><span class="sm-label">Брутто</span><strong>' + (pending ? '—' : moneyHtml(st.gross)) + '</strong></div>' +
+        '<div class="sm-item"><span class="sm-label">Чистыми</span><strong class="net-text">' + (pending ? '—' : moneyHtml(st.net)) + '</strong></div>' +
       '</div>' +
       tipLine +
       '<div class="session-rates">' +
-        '<div><span class="rate-label">В час грязными</span><strong>' + rateHtml(st.grossPerHour) + '</strong></div>' +
-        '<div><span class="rate-label">В час чистыми</span><strong>' + rateHtml(st.netPerHour) + '</strong></div>' +
+        '<div><span class="rate-label">В час грязными</span><strong>' + rateHtmlOrDash(st.grossPerHour) + '</strong></div>' +
+        '<div><span class="rate-label">В час чистыми</span><strong>' + rateHtmlOrDash(st.netPerHour) + '</strong></div>' +
       '</div>' +
       '</article>';
   }
@@ -856,11 +934,12 @@
           '<div class="day-title-wrap"><h3>' + title + '</h3><span class="day-sub">' + sub + '</span></div>' +
           '<div class="day-chips">' +
             '<span class="chip">' + formatDuration(st.ms) + '</span>' +
-            '<span class="chip">' + fmtMoney(st.gross) + '</span>' +
-            '<span class="chip chip-net">' + fmtMoney(st.net) + '</span>' +
+            '<span class="chip">' + (st.count > 0 && st.paidCount === 0 ? '—' : fmtMoney(st.gross)) + '</span>' +
+            '<span class="chip chip-net">' + (st.count > 0 && st.paidCount === 0 ? '—' : fmtMoney(st.net)) + '</span>' +
+            (st.pendingCount > 0 ? '<span class="chip chip-pending">' + st.pendingCount + ' без суммы</span>' : '') +
           '</div>' +
         '</div>' +
-        '<div class="day-rates muted">В час: ' + fmtRate(st.grossPerHour) + ' грязными · ' + fmtRate(st.netPerHour) + ' чистыми</div>' +
+        '<div class="day-rates muted">В час: ' + rateHtmlOrDash(st.grossPerHour) + ' грязными · ' + rateHtmlOrDash(st.netPerHour) + ' чистыми</div>' +
         '<div class="cards-stack">' + list.map(sessionCardHtml).join('') + '</div>' +
         '</div>';
     });
@@ -876,8 +955,17 @@
     const todayKey = dateKey(now);
     const todaySessions = state.sessions.filter(function (s) { return dateKey(new Date(s.start)) === todayKey; });
     const todayStats = computeStats(todaySessions);
+    const pendingSessions = state.sessions.filter(function (s) { return !hasAmount(s); });
+    const pendingBanner = pendingSessions.length
+      ? '<button type="button" class="pending-banner" data-action="open-pending">' +
+          '<span class="pending-banner-icon" aria-hidden="true">' + ICONS.alert + '</span>' +
+          '<span class="pending-banner-text"><strong>Ждут ввода суммы: ' + pendingSessions.length + '</strong><span>Нажми, чтобы открыть первую такую смену</span></span>' +
+          '<span class="pending-banner-arrow" aria-hidden="true">›</span>' +
+        '</button>'
+      : '';
     root.innerHTML =
       heroHtml(now) +
+      pendingBanner +
       '<div class="action-row"><button type="button" class="btn btn-outline" data-action="add-manual">' + ICONS.plus + '<span>Добавить прошлую смену</span></button></div>' +
       fradragCardHtml(monthTax) +
       '<section class="card">' +
@@ -896,7 +984,7 @@
     const minusMoney = function (n) { return n > 0 ? '−' + fmtMoney(n) : fmtMoney(0); };
     const other = m.fradragUsedOther > 0 ? ' · на другой работе ' + fmtMoney(m.fradragUsedOther) : '';
     return '<section class="card tax-card">' +
-      '<div class="card-head"><h2>Налоги · ' + MONTHS_NOM[m.month].toLowerCase() + ' ' + m.year + '</h2><span class="pill">' + m.count + ' ' + plural(m.count, ['смена', 'смены', 'смен']) + '</span></div>' +
+      '<div class="card-head"><h2>Налоги · ' + MONTHS_NOM[m.month].toLowerCase() + ' ' + m.year + '</h2><span class="pill">' + m.count + ' ' + plural(m.count, ['смена', 'смены', 'смен']) + (m.pendingCount > 0 ? ' · ' + m.pendingCount + ' без суммы' : '') + '</span></div>' +
       '<div class="breakdown">' +
         '<div class="b-row"><span>Брутто<small>заработок + чаевые</small></span><strong>' + fmtMoney(m.gross) + '</strong></div>' +
         '<div class="b-row"><span>AM-bidrag<small>' + plainNumber(m.amPercent) + '% от всего дохода, включая чаевые</small></span><strong class="minus">' + minusMoney(m.am) + '</strong></div>' +
@@ -925,9 +1013,12 @@
     if (state.statsType === 'month') {
       monthTax = computeMonthTax(period.start.getFullYear(), period.start.getMonth());
       stats.net = monthTax.net;
-      const hours = stats.ms / 3600000;
-      stats.netPerHour = hours > 0 ? stats.net / hours : 0;
+      const hours = stats.paidMs / 3600000;
+      stats.netPerHour = stats.paidCount > 0 && stats.paidMs >= MIN_RATE_MS ? stats.net / hours : null;
     }
+    const pendingNote = stats.pendingCount > 0
+      ? '<p class="muted small mt-10">' + stats.pendingCount + ' ' + plural(stats.pendingCount, ['смена', 'смены', 'смен']) + ' без суммы ' + (stats.pendingCount === 1 ? 'не входит' : 'не входят') + ' в расчёт, пока сумма не введена.</p>'
+      : '';
     const canNext = period.start.getTime() < current.start.getTime();
     const isCurrent = period.start.getTime() === current.start.getTime();
     const types = [['day', 'День'], ['week', 'Неделя'], ['half', 'Полмесяца'], ['month', 'Месяц']];
@@ -948,6 +1039,7 @@
       '<div class="card-head"><h2>Итого за период</h2><span class="pill">' + stats.count + ' ' + plural(stats.count, ['смена', 'смены', 'смен']) + '</span></div>' +
       statsTilesHtml(stats) +
       (state.active ? '<p class="muted small mt-10">Активная смена не входит в расчёт, пока не нажат Check out.</p>' : '') +
+      pendingNote +
       '</section>';
     if (monthTax) html += monthTaxCardHtml(monthTax);
     root.innerHTML = html;
@@ -1112,32 +1204,6 @@
 
   /* ---------- Sheets ---------- */
 
-  function openCheckoutSheet() {
-    if (!state.active) { toast('Активная смена не найдена'); return; }
-    const now = Date.now();
-    const startTs = state.active.start;
-    const st = new Date(startTs);
-    const html =
-      '<form class="sheet-form" data-form="checkout" novalidate>' +
-        '<div class="sheet-handle"></div>' +
-        '<div class="sheet-head"><h2>Завершить смену</h2><button type="button" class="sheet-close" data-action="close-sheet" aria-label="Закрыть">×</button></div>' +
-        '<div class="sheet-summary">' +
-          '<div><span>Начало</span><strong>' + st.getDate() + ' ' + MONTHS_SHORT[st.getMonth()] + ', ' + fmtTime(startTs) + '</strong></div>' +
-          '<div><span>Окончание</span><strong>сейчас, ' + fmtTime(now) + '</strong></div>' +
-          '<div><span>Длительность</span><strong>' + formatDuration(Math.max(0, now - startTs)) + '</strong></div>' +
-        '</div>' +
-        '<label class="field"><span>Заработок за смену, DKK<small>грязными, без чаевых</small></span><input type="text" name="base" inputmode="decimal" placeholder="0,00" autocomplete="off" enterkeyhint="next"></label>' +
-        '<label class="field"><span>Чаевые, DKK<small>можно 0</small></span><input type="text" name="tip" inputmode="decimal" placeholder="0" autocomplete="off" value="0" enterkeyhint="done"></label>' +
-        '<div class="hint-box">AM-bidrag (' + plainNumber(state.settings.amPercent) + '%) удерживается со всей суммы, включая чаевые. Налоги и fradrag за месяц пересчитаются автоматически.</div>' +
-        '<div class="form-error" role="alert" hidden></div>' +
-        '<div class="form-actions">' +
-          '<button type="button" class="btn btn-ghost" data-action="close-sheet">Отмена</button>' +
-          '<button type="submit" class="btn btn-primary">Сохранить</button>' +
-        '</div>' +
-      '</form>';
-    openSheet(html);
-  }
-
   function openSessionSheet(sessionId) {
     let existing = null;
     if (sessionId) {
@@ -1156,15 +1222,19 @@
     }
     const title = existing ? 'Редактировать смену' : 'Добавить смену';
     const submitLabel = existing ? 'Сохранить' : 'Добавить';
+    const pendingHint = existing && !hasAmount(existing)
+      ? '<div class="hint-box pending-hint">Сумма пока не введена. Заполни заработок, чтобы смена вошла в расчёты налогов и ставки в час.</div>'
+      : '';
     const html =
       '<form class="sheet-form" data-form="session" data-id="' + (existing ? esc(existing.id) : '') + '" novalidate>' +
         '<div class="sheet-handle"></div>' +
         '<div class="sheet-head"><h2>' + title + '</h2><button type="button" class="sheet-close" data-action="close-sheet" aria-label="Закрыть">×</button></div>' +
         '<p class="muted small mb-14">Смена учитывается в тот день, когда началась. Если работа была через полночь, укажи дату окончания следующим днём.</p>' +
+        pendingHint +
         '<label class="field"><span>Начало</span><input type="datetime-local" name="start" value="' + localInputValue(startTs) + '" required></label>' +
         '<label class="field"><span>Окончание</span><input type="datetime-local" name="end" value="' + localInputValue(endTs) + '" required></label>' +
-        '<label class="field"><span>Заработок, DKK<small>грязными, без чаевых</small></span><input type="text" name="base" inputmode="decimal" placeholder="0,00" autocomplete="off" value="' + (existing ? plainNumber(existing.base) : '') + '"></label>' +
-        '<label class="field"><span>Чаевые, DKK<small>можно 0</small></span><input type="text" name="tip" inputmode="decimal" placeholder="0" autocomplete="off" value="' + (existing ? plainNumber(existing.tip) : '0') + '"></label>' +
+        '<label class="field"><span>Заработок, DKK<small>грязными, без чаевых. Оставь пустым, если сумма ещё неизвестна.</small></span><input type="text" name="base" inputmode="decimal" placeholder="не введена" autocomplete="off" value="' + (existing && hasAmount(existing) ? plainNumber(existing.base) : '') + '"></label>' +
+        '<label class="field"><span>Чаевые, DKK<small>можно 0, если чаевых не было</small></span><input type="text" name="tip" inputmode="decimal" placeholder="0" autocomplete="off" value="' + (existing ? plainNumber(existing.tip) : '0') + '"></label>' +
         '<div class="form-error" role="alert" hidden></div>' +
         '<div class="form-actions">' +
           '<button type="button" class="btn btn-ghost" data-action="close-sheet">Отмена</button>' +
@@ -1204,34 +1274,6 @@
 
   /* ---------- Form handlers ---------- */
 
-  function handleCheckout(form) {
-    clearFormError(form);
-    if (!state.active) { closeSheet(); toast('Активная смена не найдена'); return; }
-    const baseInput = form.elements.namedItem('base');
-    const tipInput = form.elements.namedItem('tip');
-    const base = parseAmount(baseInput.value);
-    const tip = parseOptionalAmount(tipInput.value);
-    if (!Number.isFinite(base)) {
-      setFormError(form, 'Укажи заработок за смену числом, например 1234,50', baseInput);
-      return;
-    }
-    if (!Number.isFinite(tip)) {
-      setFormError(form, 'Чаевые должны быть числом 0 или больше', tipInput);
-      return;
-    }
-    const startTs = state.active.start;
-    const endTs = Math.max(Date.now(), startTs);
-    const session = { id: makeId(), start: startTs, end: endTs, base: round2(base), tip: round2(tip) };
-    state.sessions.push(session);
-    state.active = null;
-    saveSessions();
-    saveActive();
-    closeSheet();
-    renderShifts();
-    if (state.tab === 'stats') renderStats();
-    toast('Смена сохранена: ' + fmtMoney(session.base + session.tip));
-  }
-
   function handleSessionSubmit(form) {
     clearFormError(form);
     const id = form.dataset.id || '';
@@ -1241,8 +1283,16 @@
     const tipInput = form.elements.namedItem('tip');
     const startTs = localInputToMs(startInput.value);
     const endTs = localInputToMs(endInput.value);
-    const base = parseAmount(baseInput.value);
+    const baseRaw = String(baseInput.value || '').trim();
     const tip = parseOptionalAmount(tipInput.value);
+    let base = null;
+    if (baseRaw !== '') {
+      base = parseAmount(baseRaw);
+      if (!Number.isFinite(base)) {
+        setFormError(form, 'Укажи заработок числом, например 1234,50', baseInput);
+        return;
+      }
+    }
     if (!Number.isFinite(startTs)) {
       setFormError(form, 'Укажи дату и время начала', startInput);
       return;
@@ -1251,22 +1301,24 @@
       setFormError(form, 'Укажи дату и время окончания', endInput);
       return;
     }
-    if (endTs <= startTs) {
-      setFormError(form, 'Окончание должно быть позже начала. Для смены через полночь выбери следующую дату.', endInput);
-      return;
-    }
-    if (!Number.isFinite(base)) {
-      setFormError(form, 'Укажи заработок числом, например 1234,50', baseInput);
+    if (endTs < startTs) {
+      setFormError(form, 'Окончание не может быть раньше начала. Для смены через полночь выбери следующую дату.', endInput);
       return;
     }
     if (!Number.isFinite(tip)) {
       setFormError(form, 'Чаевые должны быть числом 0 или больше', tipInput);
       return;
     }
+    if (base === null && tip > 0) {
+      setFormError(form, 'Сначала укажи заработок — без него чаевые не сохранятся', baseInput);
+      return;
+    }
     const idx = id ? state.sessions.findIndex(function (s) { return s.id === id; }) : -1;
     const session = {
       id: idx >= 0 ? id : makeId(),
-      start: startTs, end: endTs, base: round2(base), tip: round2(tip)
+      start: startTs, end: endTs,
+      base: base === null ? null : round2(base),
+      tip: base === null ? 0 : round2(tip)
     };
     if (idx >= 0) state.sessions[idx] = session;
     else state.sessions.push(session);
@@ -1275,7 +1327,7 @@
     renderShifts();
     renderStats();
     renderSettings();
-    toast(idx >= 0 ? 'Смена обновлена' : 'Смена добавлена');
+    toast(idx >= 0 ? (hasAmount(session) ? 'Смена обновлена' : 'Смена сохранена без суммы') : (hasAmount(session) ? 'Смена добавлена' : 'Смена добавлена без суммы'));
   }
 
   function handleSettingsSubmit(form) {
@@ -1404,15 +1456,29 @@
     toast('Смена начата');
   }
 
+  function checkOut() {
+    if (!state.active) { toast('Активная смена не найдена'); return; }
+    const startTs = state.active.start;
+    const endTs = Math.max(Date.now(), startTs);
+    state.sessions.push({ id: makeId(), start: startTs, end: endTs, base: null, tip: 0 });
+    state.active = null;
+    saveSessions();
+    saveActive();
+    if (state.tab === 'shifts') renderShifts();
+    else if (state.tab === 'stats') renderStats();
+    toast('Смена завершена. Сумму можно ввести позже');
+  }
+
   function requestDeleteSession(id) {
     const s = state.sessions.find(function (x) { return x.id === id; });
     if (!s) { toast('Смена не найдена'); return; }
     const d = new Date(s.start);
+    const amountText = hasAmount(s) ? ' на ' + fmtMoney(sessionGross(s)) : ' без введённой суммы';
     openConfirmSheet({
       action: 'delete-session',
       id: id,
       title: 'Удалить смену?',
-      text: 'Смена от ' + d.getDate() + ' ' + MONTHS_GEN[d.getMonth()] + ' (' + fmtTime(s.start) + '–' + fmtTime(s.end) + ') на ' + fmtMoney(s.base + s.tip) + ' будет удалена безвозвратно.',
+      text: 'Смена от ' + d.getDate() + ' ' + MONTHS_GEN[d.getMonth()] + ' (' + fmtTime(s.start) + '–' + fmtTime(s.end) + ')' + amountText + ' будет удалена безвозвратно.',
       confirmLabel: 'Удалить',
       confirmClass: 'btn-checkout'
     });
@@ -1517,7 +1583,7 @@
     } else if (action === 'checkin') {
       checkIn();
     } else if (action === 'checkout') {
-      openCheckoutSheet();
+      checkOut();
     } else if (action === 'discard-active') {
       openConfirmSheet({
         action: 'discard-active',
@@ -1530,6 +1596,10 @@
       openSessionSheet(null);
     } else if (action === 'edit-session') {
       openSessionSheet(el.dataset.id);
+    } else if (action === 'open-pending') {
+      const pending = state.sessions.filter(function (s) { return !hasAmount(s); }).sort(function (a, b) { return a.start - b.start; });
+      if (pending.length) openSessionSheet(pending[0].id);
+      else toast('Смен без суммы нет');
     } else if (action === 'delete-session') {
       requestDeleteSession(el.dataset.id);
     } else if (action === 'close-sheet') {
@@ -1572,8 +1642,7 @@
     if (!form) return;
     e.preventDefault();
     const kind = form.dataset.form;
-    if (kind === 'checkout') handleCheckout(form);
-    else if (kind === 'session') handleSessionSubmit(form);
+    if (kind === 'session') handleSessionSubmit(form);
     else if (kind === 'settings') handleSettingsSubmit(form);
     else if (kind === 'confirm') handleConfirmSubmit();
   });
